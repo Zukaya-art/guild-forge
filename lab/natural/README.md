@@ -183,7 +183,7 @@ FPS は CPU 描画 (SwiftShader) のため実機より大幅に低く、参考�
 | 共通ツールの変更 | `lab/tools/anim.py` に「レイヤーの位置に任意の描画関数を差し込む」フックを 3 行追加のみ (使わなければ従来どおり) |
 
 ## 10. プレビュー URL
-- 比較プレビュー (スマホ可): 報告メッセージに記載の claude.ai のリンク (`lab/natural/dist/index.html` と同じもの)
+- 比較プレビュー (スマホ可): https://claude.ai/artifact/YcL4SVhPBrutAaBAayrSBG (`lab/natural/dist/index.html` と同じもの)
 - ローカル: `lab/natural/dist/index.html` をブラウザで直接開く
 
 **操作**: `表示` HD-2D / 2D ・ `向き` 前右→前左→後左→後右 ・ `地形` 平地 / 階段 ・ `歩く/走る` ・ `速度` 50〜150% ・
