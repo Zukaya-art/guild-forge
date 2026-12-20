@@ -38,6 +38,7 @@ def R(deg, px, py):
 class Layer:
     def __init__(self, name, rgba, pivot, parent=None):
         self.name = name; self.rgba = rgba; self.pivot = pivot; self.parent = parent
+        self.offset = (0, 0)  # 視点ごとの取り付け位置のずれ (チェーンの根元だけに付ける)
         self._up = None
     @property
     def up(self):
@@ -98,14 +99,26 @@ def shear_warp(top, k):
         return np.where(y > top, x - k * (y - top), x), y
     return f
 
-def row_warp(rgba, top, bottom, dx, lift=0, curve=1.0):
+def row_warp(rgba, top, bottom, dx, lift=0, curve=1.0, stretch=0):
     """行単位のずらし (画素を一切再サンプリングしない)。
     top 行を固定し bottom 行で dx ずれるように各行を整数シフト。lift>0 なら中間(膝)の行を間引いて持ち上げる。"""
     H, W, _ = rgba.shape
     out = np.zeros_like(rgba)
     h = max(1, bottom - top)
     rows = list(range(H))
-    if lift > 0:
+    if stretch > 0:
+        # 膝の行を複製して脚を伸ばす (足が手前=画面下に出る)
+        mid = top + h // 2
+        src = []
+        for y in range(top, H):
+            src.append(y)
+            if mid - stretch // 2 <= y < mid - stretch // 2 + stretch: src.append(y)
+        out2 = np.zeros_like(rgba); out2[:top] = rgba[:top]
+        for i, y in enumerate(src):
+            if top + i < H: out2[top + i] = rgba[y]
+        rgba = out2; h = h + stretch
+        mapping = {y: y for y in range(top, H)}
+    elif lift > 0:
         mid = top + h // 2
         drop = set(mid + i - lift // 2 for i in range(lift))
         kept = [y for y in range(top, H) if y not in drop]

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>HD-2D 戦術マップ 技術検証 Vol.2</title>
+<meta name="claude:search" content="HD-2D tactics prototype: Three.js の 3D 戦術マップ上で 4 方向ドット絵の戦士が経路移動・戦闘する技術検証デモ">
+<style>
+  :root { --gold:#e0a83e; --gold2:#ffd76e; --text:#f2e8d2; --panel:rgba(20,14,10,.82); --line:#5a4428; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#0d0a08; color:var(--text);
+    font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif; font-size:13px; user-select:none; -webkit-user-select:none; }
+  #view { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; image-rendering:pixelated; }
+  .hud { position:fixed; z-index:5; pointer-events:none; }
+  #top { top:6px; left:6px; right:62px; }
+  #top h1 { margin:0; font-size:12px; letter-spacing:.06em; color:var(--gold2); text-shadow:0 1px 0 #000,0 0 4px #000; }
+  #stats { font:11px/1.3 ui-monospace,Menlo,monospace; color:#d8f0c8; text-shadow:0 1px 0 #000,0 0 3px #000; margin-top:2px; }
+  .bars { display:flex; gap:8px; margin-top:5px; }
+  .bar { width:132px; background:var(--panel); border:1px solid #000; box-shadow:0 0 0 1px var(--line); border-radius:4px; padding:3px 5px; }
+  .bar b { font-size:11px; font-weight:600; display:flex; justify-content:space-between; }
+  .bar i { display:block; height:5px; background:#2a1a10; border-radius:2px; margin-top:2px; overflow:hidden; }
+  .bar i span { display:block; height:100%; transition:width .25s; }
+  #hpP { background:linear-gradient(#9ef07a,#4bbf3a); } #hpE { background:linear-gradient(#ff9a7a,#d8402e); }
+  #cam { top:6px; right:6px; display:flex; flex-direction:column; gap:5px; pointer-events:auto; align-items:center; }
+  .btn { width:48px; height:42px; border:2px solid #000; border-radius:8px; background:linear-gradient(#4e3824,#33251a); color:var(--text);
+    font-size:18px; box-shadow:0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; padding:0; }
+  .btn.on { background:linear-gradient(#ffe08a,#d8962e); color:#2a1606; }
+  .btn small { font-size:10px; }
+  #camDir { font-size:11px; color:var(--gold2); text-shadow:0 1px 0 #000; }
+  #panel { left:0; right:0; bottom:0; pointer-events:auto; background:linear-gradient(transparent, rgba(10,7,5,.85) 22%); padding:16px 6px calc(6px + env(safe-area-inset-bottom)); }
+  #chips { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; max-width:720px; margin:0 auto; }
+  .chip { flex:0 0 auto; min-height:34px; padding:0 9px; border:2px solid #000; border-radius:18px; background:linear-gradient(#4e3824,#33251a);
+    color:var(--text); font:inherit; font-size:12px; box-shadow:0 2px 0 #000; }
+  @media (max-width:520px) { .chip { min-height:31px; padding:0 8px; font-size:11.5px; } #chips { gap:4px; } #hint { font-size:10px; } }
+  .chip.on { background:linear-gradient(#ffe08a,#d8962e); color:#2a1606; }
+  .chip.act { background:linear-gradient(#7ac0ff,#2f78c8); color:#06142a; font-weight:700; }
+  #hint { text-align:center; color:#c8b898; font-size:11px; margin-top:5px; }
+  body.panel-closed #chips, body.panel-closed #hint { display:none; }
+  #bPanel { position:absolute; right:8px; top:-26px; width:auto; height:30px; padding:0 10px; font-size:12px; }
+  #toast { position:fixed; left:50%; top:30%; transform:translate(-50%,-50%) scale(.9); background:var(--panel); border:2px solid #000; box-shadow:0 0 0 2px var(--line);
+    padding:8px 14px; border-radius:8px; font-size:14px; color:var(--gold2); opacity:0; transition:.2s; pointer-events:none; z-index:9; white-space:nowrap; }
+  #toast.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:var(--gold2); z-index:10; background:#0d0a08; }
+  body.ready #loading { display:none; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="loading">読み込み中…</div>
+<div class="hud" id="top">
+  <h1>HD-2D 戦術マップ 技術検証 Vol.2</h1>
+  <div id="stats">FPS --</div>
+  <div class="bars">
+    <div class="bar"><b><span>戦士</span><span id="hpPt"></span></b><i><span id="hpP"></span></i></div>
+    <div class="bar"><b><span>黒騎士</span><span id="hpEt"></span></b><i><span id="hpE"></span></i></div>
+  </div>
+</div>
+<div class="hud" id="cam">
+  <button class="btn" id="bRotL" aria-label="左に回転">⟲</button>
+  <button class="btn" id="bRotR" aria-label="右に回転">⟳</button>
+  <span id="camDir">南東</span>
+  <button class="btn" id="bZoomIn" aria-label="ズームイン">＋</button>
+  <button class="btn" id="bZoomOut" aria-label="ズームアウト">－</button>
+  <button class="btn" id="bFollow" aria-label="追従"><small>追従</small></button>
+</div>
+<div class="hud" id="panel">
+  <button class="chip" id="bPanel">設定 ▾</button>
+  <div id="chips">
+    <button class="chip" id="tWalk"></button>
+    <button class="chip" id="tShadow"></button>
+    <button class="chip" id="tLight"></button>
+    <button class="chip" id="tTime"></button>
+    <button class="chip" id="tGrid"></button>
+    <button class="chip" id="tSlow"></button>
+    <button class="chip" id="tPost"></button>
+    <button class="chip" id="tRes"></button>
+    <button class="chip act" id="bDemo">▶ デモ再生</button>
+    <button class="chip act" id="bAtk4">⚔ 4方向攻撃テスト</button>
+  </div>
+  <div id="hint">タップ: 移動 / 敵をタップ: 攻撃 ・ ドラッグ: 視点移動 ・ ピンチ: ズーム ・ ⟲⟳: 回転</div>
+</div>
+<div id="toast"></div>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

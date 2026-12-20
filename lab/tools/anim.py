@@ -16,7 +16,7 @@ def local(layer, p):
     if rot: M = M @ R(rot, *layer.pivot)
     return M
 
-def compose(layers, pose, faces=None):
+def compose(layers, pose, faces=None, order=None, mirror=False):
     """pose: {'root': {...}, 'torso': {...}, ..., 'face': 'normal', 'order': [...], 'flash': bool,
               'legs': {'leg_b': (foot_dx, lift), ...}, 'cape': shear}"""
     canvas = np.zeros((CH, CW, 4), np.uint8)
@@ -28,29 +28,34 @@ def compose(layers, pose, faces=None):
         if n in mats: return mats[n]
         par = pose.get('parent', {}).get(n, PARENT[n])
         base = T(OX, OY) if par == 'world' else mat(par)
-        mats[n] = base @ local(layers[n], pose.get(n, {}))
+        mats[n] = base @ T(*layers[n].offset) @ local(layers[n], pose.get(n, {}))
         return mats[n]
     face = pose.get('face', 'normal')
-    for n in pose.get('order', ORDER):
+    for n in pose.get('order') or order or ORDER:
+        if n not in layers: continue
         if pose.get('hide', {}).get(n): continue
         lay = layers[n]
         if n == 'head' and faces is not None: lay = faces[face]
         warp = None
         if n in ('leg_b', 'leg_f') and n in pose.get('legs', {}):
-            fdx, lift = pose['legs'][n]
-            if fdx or lift:
+            lv = pose['legs'][n]
+            fdx, lift = lv[0], lv[1]
+            st = lv[2] if len(lv) > 2 else 0
+            if fdx or lift or st:
                 ys = np.nonzero(lay.rgba[:, :, 3])[0]
-                lay = Layer(n, row_warp(lay.rgba, lay.pivot[1], ys.max(), fdx, lift), lay.pivot)
+                lay = Layer(n, row_warp(lay.rgba, lay.pivot[1], ys.max(), fdx, lift, 1.0, st), lay.pivot)
         if n == 'cape' and pose.get('cape_shear'):
             ys = np.nonzero(lay.rgba[:, :, 3])[0]
             k = pose['cape_shear']
             lay = Layer(n, row_warp(lay.rgba, 36, ys.max(), k * (ys.max() - 36), 0, 1.5), lay.pivot)
+        if lay is not layers[n] and n != 'head': lay.offset = layers[n].offset
         render_layer(canvas, lay, mat(n), warp)
     if pose.get('flash'):
         m = canvas[:, :, 3] > 0
         canvas[m, :3] = (canvas[m, :3].astype(int) * 0.25 + 255 * 0.75).astype(np.uint8)
     for fx in pose.get('fx', []):
         fx(canvas)
+    if mirror: canvas = canvas[:, ::-1].copy()
     return canvas
 
 def make_faces(layers):
