@@ -202,6 +202,6 @@ PoC #1 の歩行はその場の足踏みで、移動させると足が地面を�
 
 ## 10. プレビューURL
 
-- スマホ用デモ (Claude アーティファクト): 下記の最終報告を参照
+- スマホ用デモ (Claude アーティファクト): https://claude.ai/artifact/RjTDwQaNKhHNJGDYaMv8tS
 - ソース: https://github.com/Zukaya-art/guild-forge/tree/poc/hd2d-tactics/lab/hd2d
 - `dist/index.html` は単一ファイルなので、ダウンロードしてブラウザで直接開いても動く
