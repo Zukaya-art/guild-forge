@@ -11,5 +11,9 @@ createRoot(document.getElementById('root')!).render(
 );
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  registerSW({ immediate: true });
+  try {
+    registerSW({ immediate: true, onRegisterError: () => { /* SW 非対応環境では無視 */ } });
+  } catch {
+    /* noop */
+  }
 }

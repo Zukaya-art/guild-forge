@@ -78,7 +78,12 @@ export function saveGame(storage: StorageLike, state: GameState, now = Date.now(
 }
 
 export function loadGame(storage: StorageLike): GameState | null {
-  const raw = storage.getItem(SAVE_KEY);
+  let raw: string | null = null;
+  try {
+    raw = storage.getItem(SAVE_KEY);
+  } catch {
+    return null;
+  }
   if (!raw) return null;
   const state = deserialize(raw);
   if (!state) {
@@ -90,7 +95,7 @@ export function loadGame(storage: StorageLike): GameState | null {
 }
 
 export function clearSave(storage: StorageLike) {
-  storage.removeItem(SAVE_KEY);
+  try { storage.removeItem(SAVE_KEY); } catch { /* noop */ }
 }
 
 /** エクスポート用文字列 (Base64, UTF-8安全) */
