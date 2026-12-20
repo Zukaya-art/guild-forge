@@ -164,13 +164,17 @@ test('スマートフォン表示: 横スクロールが発生しない', async 
   expect(box!.y + box!.height).toBeGreaterThanOrEqual(vp.height - 1);
 });
 
-test('PWA: マニフェストとService Workerが提供される', async ({ page, request }) => {
-  const manifest = await request.get('./manifest.webmanifest');
-  expect(manifest.ok()).toBe(true);
-  const json = await manifest.json();
-  expect(json.name).toBe('GUILD FORGE');
-  expect(json.lang).toBe('ja');
-  expect((await request.get('./sw.js')).ok()).toBe(true);
+test('PWA: マニフェストとService Workerが提供される', async ({ page }) => {
+  // ブラウザ内から取得する（実際の利用者と同じ経路）
+  const res = await page.evaluate(async () => {
+    const m = await fetch('./manifest.webmanifest');
+    const sw = await fetch('./sw.js');
+    return { ok: m.ok, json: await m.json(), sw: sw.ok };
+  });
+  expect(res.ok).toBe(true);
+  expect(res.json.name).toBe('GUILD FORGE');
+  expect(res.json.lang).toBe('ja');
+  expect(res.sw).toBe(true);
   expect(await page.locator('link[rel="manifest"]').count()).toBe(1);
 });
 
