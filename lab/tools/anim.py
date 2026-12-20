@@ -34,6 +34,9 @@ def compose(layers, pose, faces=None, order=None, mirror=False):
     for n in pose.get('order') or order or ORDER:
         if n not in layers: continue
         if pose.get('hide', {}).get(n): continue
+        if n in pose.get('custom', {}):
+            # 骨格方式など: このレイヤーの位置に任意の描画関数を差し込む (root 行列を渡す)
+            pose['custom'][n](canvas, mat('root'), layers[n]); continue
         lay = layers[n]
         if n == 'head' and faces is not None: lay = faces[face]
         warp = None
