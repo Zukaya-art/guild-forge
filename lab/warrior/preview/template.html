@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>技術検証: 1枚絵からの戦士アニメーション</title>
+<style>
+  :root { --bg:#14100d; --panel:#221a14; --line:#4a3824; --gold:#e0a83e; --gold2:#ffd76e; --text:#f2e8d2; --muted:#b09c7e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif; font-size:15px; line-height:1.65; }
+  main { max-width:560px; margin:0 auto; padding:12px 12px 48px; }
+  header { padding:10px 2px 4px; }
+  header small { color:var(--gold); letter-spacing:.08em; font-size:12px; }
+  h1 { font-size:20px; margin:2px 0 4px; color:var(--gold2); }
+  h2 { font-size:17px; color:var(--gold2); margin:26px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--line); }
+  h3 { font-size:15px; margin:16px 0 4px; color:var(--gold); }
+  p, li { color:#e8dcc4; }
+  .lead { color:var(--muted); font-size:13.5px; margin:0; }
+  .panel { background:var(--panel); border:2px solid #000; box-shadow:0 0 0 2px var(--line); border-radius:6px; padding:10px; }
+  canvas { display:block; image-rendering:pixelated; border-radius:4px; }
+  .tabs { display:flex; gap:4px; margin:8px 0; flex-wrap:wrap; }
+  .tabs button, .ctrl button { flex:1; min-height:42px; padding:6px 6px; border:2px solid #000; border-radius:6px; background:linear-gradient(#4e3824,#33251a); color:var(--text); font:inherit; font-size:14px; box-shadow:0 2px 0 #000; }
+  .tabs button.on { background:linear-gradient(#ffe08a,#d8962e); color:#2a1606; }
+  .ctrl { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+  #info { font-size:12.5px; color:var(--muted); margin-top:6px; text-align:center; }
+  #strip { display:flex; gap:6px; overflow-x:auto; padding:8px 2px 4px; }
+  .fr { flex:0 0 auto; text-align:center; font-size:11px; color:var(--muted); border:2px solid transparent; border-radius:4px; padding:2px; cursor:pointer; background:#1a1410; }
+  .fr.on { border-color:var(--gold); color:var(--gold2); }
+  .fr canvas { background:#2a201a; }
+  #grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .gcard { background:#1a1410; border:2px solid #000; border-radius:6px; padding:4px; text-align:center; font-size:13px; }
+  .gcard canvas { margin:0 auto; }
+  .imgs { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  figure { margin:0; text-align:center; font-size:12px; color:var(--muted); }
+  figure img { width:100%; image-rendering:pixelated; border-radius:4px; display:block;
+    background:repeating-conic-gradient(#3a3a44 0 25%, #2c2c34 0 50%) 0 0/16px 16px; }
+  figure.src img { background:none; }
+  #parts { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  #parts figure { font-size:10.5px; line-height:1.3; }
+  #palette { display:flex; flex-wrap:wrap; gap:2px; margin-top:6px; }
+  #palette i { width:18px; height:18px; border:1px solid #000; }
+  #downloads { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  #downloads a { color:var(--gold2); font-size:13px; border:1px solid var(--line); border-radius:4px; padding:4px 8px; text-decoration:none; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+  th { color:var(--gold); font-weight:normal; white-space:nowrap; }
+  .note { font-size:12.5px; color:var(--muted); }
+  .ok { color:#9be38a; } .ng { color:#ff9a8a; } .mid { color:#ffd76e; }
+  code { background:#000; padding:1px 4px; border-radius:3px; font-size:12px; }
+  ol, ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>GUILD FORGE · 技術検証</small>
+  <h1>1枚の静止画から戦士のアニメーションを作る</h1>
+  <p class="lead">外部の画像生成AIは使わず、元画像の画素をプログラムで分解・変形・再合成しています。ゲーム本体には組み込んでいません。</p>
+</header>
+
+<h2>アニメーション</h2>
+<div class="panel">
+  <div class="tabs" id="tabs"></div>
+  <canvas id="stage"></canvas>
+  <div id="info"></div>
+  <div class="ctrl">
+    <button id="prev">◀ 前のコマ</button><button id="play"></button><button id="next">次のコマ ▶</button>
+    <button id="speed"></button><button id="flip"></button><button id="bg"></button>
+  </div>
+  <div id="strip"></div>
+</div>
+
+<h2>5動作の一覧</h2>
+<div id="grid"></div>
+
+<h2>戦闘デモ</h2>
+<div class="panel"><canvas id="demo"></canvas>
+<p class="note">既存のスライム (Ver.0.2.0 のドット絵) と並べて、歩行→攻撃→被弾→攻撃→戦闘不能を連続で再生しています。</p></div>
+
+<h2>既存キャラクターとの比較</h2>
+<div class="panel">
+  <div class="tabs" id="cmptabs"></div>
+  <canvas id="cmp"></canvas>
+  <div class="ctrl" style="grid-template-columns:1fr"><button id="cmpmode">同じドットの大きさ</button></div>
+</div>
+<table style="margin-top:8px">
+  <tr><th></th><th>既存 (Ver.0.2.0)</th><th>今回の検証</th></tr>
+  <tr><th>作り方</th><td>パーツをコードで直接描画</td><td>1枚絵を分解して再合成</td></tr>
+  <tr><th>サイズ</th><td>26×30px</td><td>63×63px (約2.2倍の高さ)</td></tr>
+  <tr><th>色数</th><td>20〜24色</td><td>32色</td></tr>
+  <tr><th>コマ数</th><td>1〜4コマ/動作</td><td>6〜8コマ/動作 (合計35コマ)</td></tr>
+  <tr><th>表情</th><td>目の開閉・痛み</td><td>まばたき・痛み・×目</td></tr>
+  <tr><th>個体差</th><td>IDから無限に生成</td><td>1キャラクター専用</td></tr>
+</table>
+
+<h2>成果物</h2>
+<div class="imgs">
+  <figure class="src"><img id="a-src" alt="">元画像 (243×245, 22,271色)</figure>
+  <figure><img id="a-base" alt="">復元・背景透過 (63×63, 32色)</figure>
+  <figure><img id="a-naive" alt="">参考: 単純縮小 (63×63)</figure>
+  <figure><img id="a-map" alt="">パーツ分割マップ</figure>
+</div>
+<h3>パーツ (描き足し済み)</h3>
+<div id="parts"></div>
+<h3>パレット (32色)</h3>
+<div id="palette"></div>
+<h3>スプライトシート (128×88px/コマ)</h3>
+<div id="downloads"></div>
+
+<h2>制作方法</h2>
+<ol>
+  <li><b>本来のドット格子の推定</b> — 元画像は約4倍に拡大され、にじみと圧縮ノイズで2万色以上に増えていました。縦横それぞれの輪郭の強さを並べ、区切り位置を動的計画法で選ぶことで、幅が3〜5pxで揺らぐ不均一な格子を推定し、63×63の本来の解像度に戻しました。各マスは中央部の中央値で色を決めています。</li>
+  <li><b>減色と背景除去</b> — k-means法で32色に減色。外周から背景色に近い画素を塗りつぶして透過しました。</li>
+  <li><b>パーツ分割</b> — 頭・胴体・マント・上腕・前腕・剣・盾・肩当て・左右の脚の10パーツに座標で分割し、剣の鍔は刀身の軸に直交する帯として切り出しました。</li>
+  <li><b>隠れた部分の描き足し</b> — 腕の裏のマント (ひだ模様)、盾の裏の胴体、あごの下の首、股下などを元画像の色で補いました。静止ポーズで合成したとき元画像と1画素も違わないよう、はみ出した描き足しは自動で取り除いています (検証スクリプトで一致を確認)。</li>
+  <li><b>骨格で動かす</b> — 腰→胴→頭/肩→肘→剣という親子関係を持たせ、各関節の回転と移動をコマごとに指定しています。
+    <ul>
+      <li>平行移動は整数ピクセルのみなので、画素は元のまま残ります。</li>
+      <li>回転にはドット絵用の RotSprite 方式 (Scale2xで8倍に拡大してから回転し、元の解像度に戻す) を使い、輪郭のギザギザや色の混ざりを抑えています。</li>
+      <li>脚の踏み出しとマントのなびきは、行単位の整数シフトと行の間引きで表現し、再サンプリングをしていません。</li>
+    </ul></li>
+  <li><b>表情と演出</b> — 目と口だけを描き替えた差分 (まばたき・痛み・×目) を用意し、斬撃の軌跡、被弾フラッシュ、火花、砂ぼこりはドットで描いています。</li>
+</ol>
+
+<h2>技術的な課題</h2>
+<table>
+  <tr><th>項目</th><th>結果と課題</th></tr>
+  <tr><th>画質の維持</th><td><span class="ok">◎</span> 待機・歩行は元画素がほぼそのまま。静止ポーズは元画像と完全一致。</td></tr>
+  <tr><th>回転したパーツ</th><td><span class="mid">○</span> 剣や腕を大きく回すと1〜2pxの輪郭の乱れが出る。人の手で数画素ずつ直せば解消できる程度。</td></tr>
+  <tr><th>正面向きの制約</th><td><span class="mid">○</span> 元画像が斜め正面向きのため、横方向の大きな踏み込みや振り向きは描けない。歩行も真横歩きではなく、その場で足踏みする表現にとどまる。</td></tr>
+  <tr><th>戦闘不能</th><td><span class="mid">○</span> 全身を90°倒すと、横幅 (剣〜盾) がそのまま高さになり不自然なため、膝をついて崩れ落ちる表現にした。倒れ伏す絵は描き足しの量が大きく、今回は見送り。</td></tr>
+  <tr><th>隠れた部分</th><td><span class="ng">△</span> 盾の裏の腕など元画像に情報のない部分は推測で補っており、盾を大きく動かすと破綻する。動きの幅を小さく抑えて対処した。</td></tr>
+  <tr><th>作業量</th><td><span class="mid">○</span> パーツの座標指定とポーズ調整は手作業 (コード上の数値)。キャラクターを1体追加するたびに同程度の作業が必要で、既存の自動生成キャラクターのように無数のバリエーションは作れない。</td></tr>
+  <tr><th>元画像の品質</th><td><span class="mid">○</span> 元画像自体の格子が不均一で、復元時に輪郭が1px程度ずれた箇所がある。正しい格子で描かれた原画があれば、精度はさらに上がる。</td></tr>
+</table>
+
+<h2>結論</h2>
+<p>1枚の静止画からでも、パーツ分割・描き足し・骨格アニメーションを組み合わせることで、元のデザインと色を保ったまま5種類の動作 (計35コマ) を作れました。待機・歩行・被弾は元画質をほぼ維持でき、攻撃と戦闘不能では大きな回転による多少の乱れが残ります。主人公やボスなど特定キャラクターの高品質な演出には十分実用的ですが、全冒険者に適用するには1体ごとの手作業が必要です。</p>
+<p class="note">再生成: <code>python3 lab/tools/export.py</code> → <code>node lab/tools/build_preview.mjs</code></p>
+</main>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>
