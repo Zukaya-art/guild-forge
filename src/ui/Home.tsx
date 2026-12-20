@@ -1,19 +1,21 @@
 import { useState } from 'react';
-import { Bar, Empty, Gold, SectionTitle, fmtDuration, fmtGold } from '../components/common';
-import { QuestIcon } from '../components/Icons';
+import { Bar, Gold, fmtDuration, fmtGold } from '../components/common';
+import { UiIcon } from '../components/Pixel';
 import { QUEST_TYPES } from '../game/data';
 import { facilityEffects, guildRank, nextGuildRankFame } from '../game/facility';
 import { claim, claimAll, ctx } from '../game/game';
-import type { Report } from '../game/types';
+import type { ActiveQuest, Report } from '../game/types';
 import { store, useGame, useNow } from '../store';
-import { ReportSheet } from './ReportSheet';
+import { AdventurerSheet } from './Adventurers';
+import { ResultCinematic } from './ResultCinematic';
+import { ExpeditionView, GuildHallView, expeditionStatus } from './Scenes';
 
 export const OUTCOME_LABEL = { great: '大成功', success: '成功', failure: '失敗' } as const;
 
 export function Home({ goto }: { goto: (tab: 'quests' | 'adventurers') => void }) {
   const s = useGame();
-  const now = useNow();
   const [reports, setReports] = useState<Report[] | null>(null);
+  const [advId, setAdvId] = useState<string | null>(null);
   const rank = guildRank(s.fame);
   const nextFame = nextGuildRankFame(s.fame);
   const completed = s.active.filter((a) => a.status === 'completed');
@@ -35,36 +37,44 @@ export function Home({ goto }: { goto: (tab: 'quests' | 'adventurers') => void }
   };
 
   return (
-    <div className="page">
-      <div className="card guild-card">
-        <div className="guild-rank">
-          <div className="rank-badge big">{rank}</div>
-          <div>
-            <div className="muted small">ギルドランク</div>
-            <div className="guild-fame">名声 {fmtGold(s.fame)}{nextFame ? ` / ${fmtGold(nextFame)}` : ''}</div>
+    <div className="page home">
+      <div className="hall-frame">
+        <GuildHallView onSelect={setAdvId} selected={advId} />
+        <div className="hall-hud">
+          <div className="hall-rank">
+            <div className="rank-shield"><span>{rank}</span></div>
+            <div className="hall-fame">
+              <div className="small">名声 {fmtGold(s.fame)}{nextFame ? ` / ${fmtGold(nextFame)}` : ''}</div>
+              {nextFame && <Bar value={s.fame} max={nextFame} />}
+            </div>
           </div>
         </div>
-        {nextFame && <Bar value={s.fame} max={nextFame} />}
-        <div className="guild-stats">
-          <div><span className="muted">所属</span><b>{s.adventurers.length}/{facilityEffects.maxRoster(s.facilities.hq)}</b></div>
-          <div><span className="muted">待機</span><b>{idle}</b></div>
-          <div><span className="muted">派遣中</span><b>{running.reduce((n, a) => n + a.members.length, 0)}</b></div>
-          <div><span className="muted">負傷</span><b className={injured ? 'text-red' : ''}>{injured}</b></div>
+        <div className="hall-stats">
+          <span>所属 <b>{s.adventurers.length}/{facilityEffects.maxRoster(s.facilities.hq)}</b></span>
+          <span className="c-green">待機 <b>{idle}</b></span>
+          <span className="c-blue">遠征 <b>{running.reduce((n, a) => n + a.members.length, 0)}</b></span>
+          <span className={injured ? 'c-red' : ''}>負傷 <b>{injured}</b></span>
         </div>
       </div>
+      <div className="muted tiny center hall-tip">冒険者をタップすると詳しく見られます</div>
 
       {completed.length > 0 && (
-        <>
-          <SectionTitle right={<button className="btn btn-gold btn-sm" onClick={onClaimAll} data-testid="claim-all">すべて受け取る</button>}>
-            帰還報告 <span className="badge">{completed.length}</span>
-          </SectionTitle>
+        <div className="returns">
+          <button className="return-banner" onClick={onClaimAll} data-testid="claim-all">
+            <UiIcon id="chest" scale={3} />
+            <span className="grow">
+              <b>冒険者が帰還しました！</b>
+              <span className="small">{completed.length}件の報告 — タップで報酬を受け取る</span>
+            </span>
+            <span className="badge">{completed.length}</span>
+          </button>
           <div className="list">
             {completed.map((a) => (
-              <button key={a.id} className={`card row report-row o-${a.result!.outcome}`} onClick={() => onClaim(a.id)} data-testid="claim">
-                <QuestIcon type={a.quest.type} size={22} />
+              <button key={a.id} className={`panel row report-row o-${a.result!.outcome}`} onClick={() => onClaim(a.id)} data-testid="claim">
+                <span className={`seal qt-${a.quest.type}`}>{QUEST_TYPES[a.quest.type].name.slice(0, 2)}</span>
                 <div className="grow">
-                  <div className="title">{a.quest.name}</div>
-                  <div className="muted small">{a.members.map(nameOf).join('・')}</div>
+                  <div className="title ellipsis">{a.quest.name}</div>
+                  <div className="muted small ellipsis">{a.members.map(nameOf).join('・')}</div>
                 </div>
                 <div className="right">
                   <div className={`outcome o-${a.result!.outcome}`}>{OUTCOME_LABEL[a.result!.outcome]}</div>
@@ -73,41 +83,25 @@ export function Home({ goto }: { goto: (tab: 'quests' | 'adventurers') => void }
               </button>
             ))}
           </div>
-        </>
+        </div>
       )}
 
-      <SectionTitle>遂行中の依頼</SectionTitle>
+      <h2 className="heading">遠征中のパーティー</h2>
       {running.length === 0 ? (
-        <Empty>
-          派遣中の依頼はありません。
+        <div className="panel empty-hero">
+          <div>ギルドは静かだ……。冒険者たちが依頼を待っている。</div>
           <button className="btn btn-gold mt" onClick={() => goto('quests')}>依頼掲示板へ</button>
-        </Empty>
+        </div>
       ) : (
         <div className="list">
-          {running.map((a) => {
-            const total = a.endsAt - a.startedAt;
-            const done = Math.min(total, now - a.startedAt);
-            return (
-              <div key={a.id} className="card" data-testid="running">
-                <div className="row">
-                  <QuestIcon type={a.quest.type} size={22} />
-                  <div className="grow">
-                    <div className="title">{a.quest.name} <span className="tier">★{a.quest.tier}</span></div>
-                    <div className="muted small">{QUEST_TYPES[a.quest.type].name}・{a.members.map(nameOf).join('・')}</div>
-                  </div>
-                  <div className="right mono">{fmtDuration(a.endsAt - now)}</div>
-                </div>
-                <Bar value={done} max={total} />
-              </div>
-            );
-          })}
+          {running.map((a) => <ExpeditionCard key={a.id} aq={a} nameOf={nameOf} />)}
         </div>
       )}
 
       {s.log.length > 0 && (
         <>
-          <SectionTitle>最近の記録</SectionTitle>
-          <div className="card log">
+          <h2 className="heading">冒険の記録</h2>
+          <div className="panel log">
             {s.log.slice(0, 8).map((r) => (
               <div key={r.id} className="log-row">
                 <span className={`outcome o-${r.outcome}`}>{OUTCOME_LABEL[r.outcome]}</span>
@@ -119,16 +113,31 @@ export function Home({ goto }: { goto: (tab: 'quests' | 'adventurers') => void }
         </>
       )}
 
-      <div className="card hint">
-        <b>ギルド運営のコツ</b>
-        <ul>
-          <li>依頼の種類ごとに活躍する職業が違います。戦士は討伐・護衛、斥候は採取・遺跡が得意。</li>
-          <li>職業がばらけたパーティーにはボーナス。僧侶がいると疲労と負傷が減ります。</li>
-          <li>名声を貯めてギルドランクを上げると、施設をさらに強化できます。</li>
-        </ul>
-      </div>
+      {reports && <ResultCinematic reports={reports} onClose={() => setReports(null)} />}
+      {advId && <AdventurerSheet id={advId} onClose={() => setAdvId(null)} />}
+    </div>
+  );
+}
 
-      {reports && <ReportSheet reports={reports} onClose={() => setReports(null)} />}
+function ExpeditionCard({ aq, nameOf }: { aq: ActiveQuest; nameOf: (id: string) => string }) {
+  const now = useNow();
+  const total = aq.endsAt - aq.startedAt;
+  const done = Math.min(total, now - aq.startedAt);
+  return (
+    <div className={`panel exp-card qt-${aq.quest.type}`} data-testid="running">
+      <div className="exp-head">
+        <span className={`seal qt-${aq.quest.type}`}>{QUEST_TYPES[aq.quest.type].name.slice(0, 2)}</span>
+        <div className="grow">
+          <div className="title ellipsis">{aq.quest.name} <span className="tier">{'★'.repeat(Math.min(aq.quest.tier, 5))}{aq.quest.tier > 5 ? `+${aq.quest.tier - 5}` : ''}</span></div>
+          <div className="muted small ellipsis">{aq.members.map(nameOf).join('・')}</div>
+        </div>
+        <div className="exp-time num">{fmtDuration(aq.endsAt - now)}</div>
+      </div>
+      <ExpeditionView aq={aq} />
+      <div className="exp-foot">
+        <span className="exp-status">{expeditionStatus(aq, now)}</span>
+        <Bar value={done} max={total} />
+      </div>
     </div>
   );
 }

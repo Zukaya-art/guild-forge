@@ -110,8 +110,14 @@ export interface Report {
   gold: number;
   exp: number;
   itemNames: { name: string; rarity: Rarity }[];
-  levelUps: { name: string; level: number }[];
+  levelUps: { name: string; level: number; id?: string; from?: number }[];
   at: number;
+  // Ver.0.2.0 で追加 (演出用、旧セーブには存在しない)
+  questType?: QuestType;
+  tier?: number;
+  memberIds?: string[];
+  items?: { id: string; baseId: string; name: string; rarity: Rarity; slot: Slot }[];
+  fame?: number;
 }
 
 export type Facilities = Record<FacilityId, number>;

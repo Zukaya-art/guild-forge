@@ -262,7 +262,7 @@ export function claim(state: GameState, activeId: string, c: Ctx): ActionResult<
     let m = trainingMult * (1 + affixTotal(adv, draft.inventory, 'expRate') / 100);
     if (adv.traits.includes('scholar')) m *= 1.25;
     const res = gainExp(adv, r.exp * m);
-    if (res.levelUps > 0) levelUps.push({ name: adv.name, level: res.adv.level });
+    if (res.levelUps > 0) levelUps.push({ name: adv.name, level: res.adv.level, id: adv.id, from: adv.level });
     return res.adv;
   });
 
@@ -289,6 +289,11 @@ export function claim(state: GameState, activeId: string, c: Ctx): ActionResult<
     itemNames: r.items.map((i) => ({ name: i.name, rarity: i.rarity })),
     levelUps,
     at: c.now,
+    questType: aq.quest.type,
+    tier: aq.quest.tier,
+    memberIds: [...aq.members],
+    items: r.items.map((i) => ({ id: i.id, baseId: i.baseId, name: i.name, rarity: i.rarity, slot: i.slot })),
+    fame: r.fame,
   };
   draft.log = [report, ...draft.log].slice(0, BALANCE.logSize);
   return { ok: true, state: draft, value: report };

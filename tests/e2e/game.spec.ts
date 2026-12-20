@@ -1,14 +1,23 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const goldValue = async (page: Page) =>
-  Number((await page.getByTestId('gold').innerText()).replace(/[^\d]/g, ''));
+const goldValue = async (page: Page) => Number(await page.getByTestId('gold').getAttribute('data-value'));
+const expectGold = (page: Page, v: number) => expect(page.getByTestId('gold')).toHaveAttribute('data-value', String(v));
+
+/** 派遣直後の「出発!」演出を閉じる */
+const dispatch = async (page: Page) => {
+  await page.getByTestId('dispatch').click();
+  const dep = page.getByTestId('departure');
+  await expect(dep).toBeVisible();
+  await dep.click();
+  await expect(dep).toHaveCount(0);
+};
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
   await page.goto('./');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(page.getByTestId('gold')).toContainText('1,000');
+  await expectGold(page, 1000);
 });
 
 test('一通りのゲームサイクル: 派遣→完了→報酬受領', async ({ page }) => {
@@ -18,11 +27,14 @@ test('一通りのゲームサイクル: 派遣→完了→報酬受領', async 
   const before = await quests.count();
   await quests.first().click();
   await expect(page.getByTestId('success-rate')).toBeVisible();
-  await page.getByTestId('dispatch').click();
+  await dispatch(page);
   await expect(page.getByTestId('quest')).toHaveCount(before - 1);
 
   await page.getByTestId('nav-home').click();
   await expect(page.getByTestId('running')).toHaveCount(1);
+  // ギルドホールと遠征アニメーションのキャンバスが描画されている
+  await expect(page.getByTestId('guild-hall').locator('canvas')).toBeVisible();
+  await expect(page.getByTestId('running').locator('canvas')).toBeVisible();
 
   // 5分経過させる (依頼は最長5分)
   await page.clock.fastForward('05:01');
@@ -30,7 +42,10 @@ test('一通りのゲームサイクル: 派遣→完了→報酬受領', async 
   const gold = await goldValue(page);
   await page.getByTestId('claim').click();
   await expect(page.getByTestId('report')).toBeVisible();
+  // 演出はタップで段階的に進む
+  await expect(page.getByTestId('report')).toContainText(/成功|失敗/);
   await page.getByTestId('report-ok').click();
+  await expect(page.getByTestId('report')).toHaveCount(0);
   await expect(page.getByTestId('claim')).toHaveCount(0);
   expect(await goldValue(page)).toBeGreaterThan(gold);
 });
@@ -45,13 +60,13 @@ test('パーティー派遣と重複派遣の防止', async ({ page }) => {
   }
   await members.nth(0).click();
   await members.nth(1).click();
-  await expect(page.getByTestId('dispatch')).toContainText('2人で派遣');
-  await page.getByTestId('dispatch').click();
+  await expect(page.getByTestId('dispatch')).toContainText('2人で出発');
+  await dispatch(page);
 
-  // 次の依頼では派遣中の2人は選択できない
+  // 次の依頼では遠征中の2人は選択できない
   await page.getByTestId('quest').first().click();
-  await expect(page.getByTestId('member').filter({ hasText: '派遣中' })).toHaveCount(2);
-  for (const el of await page.getByTestId('member').filter({ hasText: '派遣中' }).all()) {
+  await expect(page.getByTestId('member').filter({ hasText: '遠征中' })).toHaveCount(2);
+  for (const el of await page.getByTestId('member').filter({ hasText: '遠征中' }).all()) {
     await expect(el).toBeDisabled();
   }
 });
@@ -59,7 +74,7 @@ test('パーティー派遣と重複派遣の防止', async ({ page }) => {
 test('アプリを閉じている間も時間が進み、再起動時に結果が処理される', async ({ page }) => {
   await page.getByTestId('nav-quests').click();
   await page.getByTestId('quest').first().click();
-  await page.getByTestId('dispatch').click();
+  await dispatch(page);
   await page.waitForTimeout(200);
   // セーブが書かれていることを確認
   const saved = await page.evaluate(() => localStorage.getItem('guild-forge/save/v1'));
@@ -94,7 +109,7 @@ test('酒場で雇用すると資金が減る / 資金不足では雇えない',
     if (await btn.isEnabled()) {
       const cost = Number((await btn.innerText()).replace(/[^\d]/g, ''));
       await btn.click();
-      await expect(page.getByTestId('gold')).toContainText((1000 - cost).toLocaleString('en-US'));
+      await expectGold(page, 1000 - cost);
       hired = true;
       break;
     }
@@ -114,7 +129,7 @@ test('施設強化でゴールドを消費してレベルが上がる', async ({
   await expect(card).toContainText('Lv.1');
   await page.getByTestId('upgrade-barracks').click();
   await expect(card).toContainText('Lv.2');
-  await expect(page.getByTestId('gold')).toContainText('750');
+  await expectGold(page, 750);
   // ギルドランクFでは Lv.2 が上限
   await expect(page.getByTestId('upgrade-barracks')).toBeDisabled();
 });
@@ -146,10 +161,10 @@ test('設定画面: バージョン表記と初期化', async ({ page }) => {
   await page.getByTestId('nav-facilities').click();
   await page.getByTestId('upgrade-barracks').click();
   await page.getByTestId('nav-settings').click();
-  await expect(page.getByTestId('version')).toHaveText('Ver.0.1.0');
+  await expect(page.getByTestId('version')).toHaveText('Ver.0.2.0');
   await page.getByTestId('reset').click();
   await page.getByTestId('reset-confirm').click();
-  await expect(page.getByTestId('gold')).toContainText('1,000');
+  await expectGold(page, 1000);
 });
 
 test('スマートフォン表示: 横スクロールが発生しない', async ({ page }) => {

@@ -1,6 +1,6 @@
 import type { AffixKind, FacilityId, JobId, QuestType, Rank, Rarity, Slot, StatKey, Stats, TraitId } from './types';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const SAVE_VERSION = 1;
 
 export const STAT_KEYS: StatKey[] = ['power', 'explore', 'vitality', 'luck'];

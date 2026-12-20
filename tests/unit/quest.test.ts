@@ -311,3 +311,20 @@ describe('オフライン時間経過', () => {
     expect(newGame(mkCtx(0)).lastTick).toBe(0);
   });
 });
+
+describe('帰還報告 (Ver.0.2.0 演出用データ)', () => {
+  it('報告に依頼種別・メンバー・獲得装備・レベルアップ前後の情報が含まれる', () => {
+    const { s, activeId, ids, quest } = runQuest(0.01, { members: 2 });
+    const r = claim(s, activeId, mkCtx(T0 + 31_000));
+    expect(r.ok).toBe(true);
+    const rep = r.value!;
+    expect(rep.questType).toBe(quest.type);
+    expect(rep.tier).toBe(quest.tier);
+    expect(rep.memberIds).toEqual(ids);
+    expect(rep.items?.length ?? 0).toBe(rep.itemNames.length);
+    for (const lu of rep.levelUps) {
+      expect(lu.id).toBeTruthy();
+      expect(lu.level).toBeGreaterThan(lu.from!);
+    }
+  });
+});
