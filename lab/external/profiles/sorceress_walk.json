@@ -1,0 +1,53 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "sorceress_walk",
+ "extends": "D_march",
+ "name": "女性魔法使い・通常",
+ "driver": "armed",
+ "description": "左手の杖を立てて持ち、静かに歩く。髪とローブは遅れて揺れる",
+ "gait": {
+  "cadence": 2.4,
+  "stride": 11,
+  "footLift": 1.8,
+  "heelStrike": -8,
+  "toeOff": 22
+ },
+ "body": {
+  "lean": 3,
+  "leanIdle": 1,
+  "bob": 0.8,
+  "weight": 1,
+  "shoulderTwist": 3
+ },
+ "arm": {
+  "swing": 4
+ },
+ "cloth": {
+  "capeTrail": 1.6,
+  "capeSway": 1.6,
+  "capeWave": 0.9
+ },
+ "equip": {
+  "mode": "hold",
+  "hem": 0.35
+ },
+ "run": {
+  "body": {
+   "lean": 8
+  },
+  "cloth": {
+   "capeTrail": 4,
+   "capeSway": 2.2,
+   "capeWave": 1.4
+  },
+  "equip": {
+   "mode": "hold",
+   "handUp": 1,
+   "tilt": -6,
+   "hem": 0.6
+  }
+ },
+ "weapon": {
+  "sway": 1.2
+ }
+}

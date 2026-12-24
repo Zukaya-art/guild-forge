@@ -1,0 +1,12 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "knight_walk",
+ "extends": "sword_walk",
+ "name": "王国騎士・通常",
+ "driver": "armed",
+ "description": "重い鎧で落ち着いて歩く",
+ "cloth": {
+  "capeTrail": 2,
+  "capeSway": 1.8
+ }
+}

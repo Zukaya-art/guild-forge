@@ -1,0 +1,25 @@
+{
+ "k1_royal_knight": {
+  "why": [
+   "顔の下端 31 から首 33 を決定 (3.8 頭身)"
+  ],
+  "autoMs": 48,
+  "repainted": 53.6,
+  "polygons": 11,
+  "vertices": 161,
+  "joints": 14,
+  "pixels": 11
+ },
+ "m1_sorceress": {
+  "why": [
+   "武器は左手 (画面右)と判断",
+   "顔の下端 44 から首 46 を決定 (2.2 頭身)"
+  ],
+  "autoMs": 41,
+  "repainted": 38.1,
+  "polygons": 10,
+  "vertices": 132,
+  "joints": 14,
+  "pixels": 16
+ }
+}

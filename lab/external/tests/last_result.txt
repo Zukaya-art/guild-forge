@@ -1,0 +1,162 @@
+[shotsA 35秒]
+PASS  画面写真 A: エラーなし
+
+[uiA 24秒]
+PASS  解像度の切り替え: 1 体表示で 128px
+PASS  解像度の切り替え: 64px
+PASS  Vol.4 と並べる: 新キャラの解像度を替えられる
+PASS  通常表示と拡大表示  — 1 / 2 倍
+PASS  拡大ボタン
+PASS  エラーなし
+
+[shotsB 42秒]
+PASS  画面写真の撮影中にエラーなし
+
+[uiB 29秒]
+PASS  2D 表示
+PASS  動き: 戦闘歩行
+PASS  動き: 走行
+PASS  動き: 待機
+PASS  動き: 歩き始め
+PASS  動き: 停止
+PASS  動き: 通常歩行
+PASS  スロー
+PASS  パーツ分割表示: 塗り分けた色だけ  — 19 色
+PASS  骨格表示
+PASS  分割の経過: 3 段階
+PASS  資料: 容量と時間
+PASS  原画と 3 つの解像度を並べて比較
+PASS  エラーなし
+
+[play 20秒]
+PASS  K/walk: 全員が 待機→歩き始め→歩行→停止→方向転換
+PASS  K/walk: 接地中の足が滑らない (1 目盛り未満)  — 0.46 / 0.44 / 0.44 / 0.44
+PASS  K/guard: 全員が 待機→歩き始め→歩行→停止→方向転換
+PASS  K/guard: 接地中の足が滑らない (1 目盛り未満)  — 0.73 / 0.59 / 0.59 / 0.59
+PASS  K: 走行
+PASS  K: idle をその場で再生  — 8 通り
+PASS  K: start をその場で再生  — 7 通り
+PASS  K: stop をその場で再生  — 17 通り
+PASS  M/walk: 全員が 待機→歩き始め→歩行→停止→方向転換
+PASS  M/walk: 接地中の足が滑らない (1 目盛り未満)  — 0.61 / 0.66 / 0.66 / 0.66
+PASS  M/guard: 全員が 待機→歩き始め→歩行→停止→方向転換
+PASS  M/guard: 接地中の足が滑らない (1 目盛り未満)  — 0.57 / 0.57 / 0.57 / 0.57
+PASS  M: 走行
+PASS  M: idle をその場で再生  — 8 通り
+PASS  M: start をその場で再生  — 6 通り
+PASS  M: stop をその場で再生  — 14 通り
+PASS  P/walk: 全員が 待機→歩き始め→歩行→停止→方向転換
+PASS  P/walk: 接地中の足が滑らない (1 目盛り未満)  — 0.44 / 0.46 / 0.61 / 0.44 / 0.66
+PASS  P/guard: 全員が 待機→歩き始め→歩行→停止→方向転換
+PASS  P/guard: 接地中の足が滑らない (1 目盛り未満)  — 0.59 / 0.73 / 0.57 / 0.59 / 0.57
+PASS  P: 走行
+PASS  P: idle をその場で再生  — 8 通り
+PASS  P: start をその場で再生  — 9 通り
+PASS  P: stop をその場で再生  — 23 通り
+PASS  64・96・128px の板の大きさ (ワールド) が同じ  — 128px→2.37 / 128px→2.67 / 192px→2.67 / 256px→2.67
+PASS  向き fl
+PASS  向き bl
+PASS  向き br
+PASS  向き fr
+PASS  外部への通信なし
+PASS  エラーなし
+
+[phone 16秒]
+PASS  iPhone 13 Play: はみ出しなし・ボタン 40px 以上
+PASS  iPhone 13 View: はみ出しなし・ボタン 40px 以上
+PASS  iPhone 13 Data: はみ出しなし・ボタン 40px 以上
+PASS  iPhone 13: 停止とコマ送り
+PASS  iPhone 13 原画比較: はみ出しなし
+PASS  iPhone 13: エラーなし
+
+[small 14秒]
+PASS  360×640 Play: はみ出しなし・ボタン 40px 以上
+PASS  360×640 View: はみ出しなし・ボタン 40px 以上
+PASS  360×640 Data: はみ出しなし・ボタン 40px 以上
+PASS  360×640: 停止とコマ送り
+PASS  360×640 原画比較: はみ出しなし
+PASS  360×640: エラーなし
+
+[k1_royal_knight@64 3秒]
+PASS  k1_royal_knight@64: 分割して組み直すと変換後の静止画と 1 画素も違わない
+PASS  k1_royal_knight@64: 本体の高さが指定どおり (±1px)  — 63px
+PASS  k1_royal_knight@64: 表示サイズは解像度によらず同じ  — 63.0 目盛り
+PASS  k1_royal_knight@64: 前向きの全コマが原画の色だけ  — 0 画素
+PASS  k1_royal_knight@64: 枠からはみ出さない  — 0 画素
+PASS  k1_royal_knight@64: 武器が持ち手から離れない (全 368 コマ)  — 最大 0.00 目盛り
+PASS  k1_royal_knight@64: 体がばらばらにならない (最大のかたまりが 93% 以上)  — 最小 100.0%
+PASS  k1_royal_knight@64: 4 方向とも右腕と左腕の側が正しい
+PASS  k1_royal_knight@64: 書き出した PNG から全コマを 1 画素も違わず復元  — 368 コマ
+PASS  k1_royal_knight@64: 待機・通常歩行・戦闘歩行・走行が別の動き
+INFO  k1_royal_knight@64: 分割の正解率  — 正解データがないため数値にしない (目視のみ)
+
+[k1_royal_knight@96 5秒]
+PASS  k1_royal_knight@96: 分割して組み直すと変換後の静止画と 1 画素も違わない
+PASS  k1_royal_knight@96: 本体の高さが指定どおり (±1px)  — 96px
+PASS  k1_royal_knight@96: 表示サイズは解像度によらず同じ  — 64.0 目盛り
+PASS  k1_royal_knight@96: 前向きの全コマが原画の色だけ  — 0 画素
+PASS  k1_royal_knight@96: 枠からはみ出さない  — 0 画素
+PASS  k1_royal_knight@96: 武器が持ち手から離れない (全 368 コマ)  — 最大 0.00 目盛り
+PASS  k1_royal_knight@96: 体がばらばらにならない (最大のかたまりが 93% 以上)  — 最小 100.0%
+PASS  k1_royal_knight@96: 4 方向とも右腕と左腕の側が正しい
+PASS  k1_royal_knight@96: 書き出した PNG から全コマを 1 画素も違わず復元  — 368 コマ
+PASS  k1_royal_knight@96: 待機・通常歩行・戦闘歩行・走行が別の動き
+PASS  k1_royal_knight@96: 戦闘歩行は E_guard_v2 をそのまま使用
+INFO  k1_royal_knight@96: 分割の正解率  — 正解データがないため数値にしない (目視のみ)
+
+[k1_royal_knight@128 7秒]
+PASS  k1_royal_knight@128: 分割して組み直すと変換後の静止画と 1 画素も違わない
+PASS  k1_royal_knight@128: 本体の高さが指定どおり (±1px)  — 129px
+PASS  k1_royal_knight@128: 表示サイズは解像度によらず同じ  — 64.5 目盛り
+PASS  k1_royal_knight@128: 前向きの全コマが原画の色だけ  — 0 画素
+PASS  k1_royal_knight@128: 枠からはみ出さない  — 0 画素
+PASS  k1_royal_knight@128: 武器が持ち手から離れない (全 368 コマ)  — 最大 0.00 目盛り
+PASS  k1_royal_knight@128: 体がばらばらにならない (最大のかたまりが 93% 以上)  — 最小 100.0%
+PASS  k1_royal_knight@128: 4 方向とも右腕と左腕の側が正しい
+PASS  k1_royal_knight@128: 書き出した PNG から全コマを 1 画素も違わず復元  — 368 コマ
+PASS  k1_royal_knight@128: 待機・通常歩行・戦闘歩行・走行が別の動き
+INFO  k1_royal_knight@128: 分割の正解率  — 正解データがないため数値にしない (目視のみ)
+
+[m1_sorceress@64 3秒]
+PASS  m1_sorceress@64: 分割して組み直すと変換後の静止画と 1 画素も違わない
+PASS  m1_sorceress@64: 本体の高さが指定どおり (±1px)  — 65px
+PASS  m1_sorceress@64: 表示サイズは解像度によらず同じ  — 65.0 目盛り
+PASS  m1_sorceress@64: 前向きの全コマが原画の色だけ  — 0 画素
+PASS  m1_sorceress@64: 枠からはみ出さない  — 0 画素
+PASS  m1_sorceress@64: 武器が持ち手から離れない (全 372 コマ)  — 最大 0.00 目盛り
+PASS  m1_sorceress@64: 体がばらばらにならない (最大のかたまりが 93% 以上)  — 最小 100.0%
+PASS  m1_sorceress@64: 4 方向とも右腕と左腕の側が正しい
+PASS  m1_sorceress@64: 書き出した PNG から全コマを 1 画素も違わず復元  — 372 コマ
+PASS  m1_sorceress@64: 待機・通常歩行・戦闘歩行・走行が別の動き
+PASS  m1_sorceress@64: 杖は左手・髪とマントは独立したパーツ
+INFO  m1_sorceress@64: 分割の正解率  — 正解データがないため数値にしない (目視のみ)
+
+[m1_sorceress@96 5秒]
+PASS  m1_sorceress@96: 分割して組み直すと変換後の静止画と 1 画素も違わない
+PASS  m1_sorceress@96: 本体の高さが指定どおり (±1px)  — 96px
+PASS  m1_sorceress@96: 表示サイズは解像度によらず同じ  — 64.0 目盛り
+PASS  m1_sorceress@96: 前向きの全コマが原画の色だけ  — 0 画素
+PASS  m1_sorceress@96: 枠からはみ出さない  — 0 画素
+PASS  m1_sorceress@96: 武器が持ち手から離れない (全 372 コマ)  — 最大 0.00 目盛り
+PASS  m1_sorceress@96: 体がばらばらにならない (最大のかたまりが 93% 以上)  — 最小 100.0%
+PASS  m1_sorceress@96: 4 方向とも右腕と左腕の側が正しい
+PASS  m1_sorceress@96: 書き出した PNG から全コマを 1 画素も違わず復元  — 372 コマ
+PASS  m1_sorceress@96: 待機・通常歩行・戦闘歩行・走行が別の動き
+PASS  m1_sorceress@96: 杖は左手・髪とマントは独立したパーツ
+INFO  m1_sorceress@96: 分割の正解率  — 正解データがないため数値にしない (目視のみ)
+
+[m1_sorceress@128 7秒]
+PASS  m1_sorceress@128: 分割して組み直すと変換後の静止画と 1 画素も違わない
+PASS  m1_sorceress@128: 本体の高さが指定どおり (±1px)  — 127px
+PASS  m1_sorceress@128: 表示サイズは解像度によらず同じ  — 63.5 目盛り
+PASS  m1_sorceress@128: 前向きの全コマが原画の色だけ  — 0 画素
+PASS  m1_sorceress@128: 枠からはみ出さない  — 0 画素
+PASS  m1_sorceress@128: 武器が持ち手から離れない (全 372 コマ)  — 最大 0.00 目盛り
+PASS  m1_sorceress@128: 体がばらばらにならない (最大のかたまりが 93% 以上)  — 最小 100.0%
+PASS  m1_sorceress@128: 4 方向とも右腕と左腕の側が正しい
+PASS  m1_sorceress@128: 書き出した PNG から全コマを 1 画素も違わず復元  — 372 コマ
+PASS  m1_sorceress@128: 待機・通常歩行・戦闘歩行・走行が別の動き
+PASS  m1_sorceress@128: 杖は左手・髪とマントは独立したパーツ
+INFO  m1_sorceress@128: 分割の正解率  — 正解データがないため数値にしない (目視のみ)
+
+129 passed, 0 failed

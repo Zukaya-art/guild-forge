@@ -1,0 +1,33 @@
+{
+ "id": "m1_sorceress@128",
+ "name": "女性魔法使い",
+ "k": 2,
+ "method": "epx",
+ "size": [
+  113,
+  134
+ ],
+ "colors": 64,
+ "cell": [
+  352,
+  256
+ ],
+ "frames": 372,
+ "unique": 348,
+ "pages": 8,
+ "png": 413931,
+ "json": 19283,
+ "vramIndexed": 4722720,
+ "vramRGBA": 18890880,
+ "raw": 134086656,
+ "palette": 64,
+ "ms": {
+  "read": 353.9,
+  "segment": 74.4,
+  "restore": 85.7,
+  "complete": 914.1,
+  "frames": 1521.1,
+  "export": 423.9
+ },
+ "peakRss": 433270784
+}

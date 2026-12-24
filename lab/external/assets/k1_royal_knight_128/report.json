@@ -1,0 +1,33 @@
+{
+ "id": "k1_royal_knight@128",
+ "name": "王国騎士",
+ "k": 2,
+ "method": "epx",
+ "size": [
+  102,
+  133
+ ],
+ "colors": 64,
+ "cell": [
+  352,
+  256
+ ],
+ "frames": 368,
+ "unique": 344,
+ "pages": 8,
+ "png": 319272,
+ "json": 18801,
+ "vramIndexed": 4591968,
+ "vramRGBA": 18367872,
+ "raw": 132644864,
+ "palette": 68,
+ "ms": {
+  "read": 349.6,
+  "segment": 89,
+  "restore": 100.5,
+  "complete": 461.5,
+  "frames": 1596.3,
+  "export": 391
+ },
+ "peakRss": 422535168
+}

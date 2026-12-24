@@ -1,0 +1,23 @@
+{
+ "id": "04_mage",
+ "name": "魔法使い",
+ "k": 1,
+ "cell": [
+  176,
+  128
+ ],
+ "frames": 372,
+ "unique": 328,
+ "pages": 8,
+ "png": 111673,
+ "json": 17781,
+ "vramIndexed": 1625872,
+ "vramRGBA": 6503488,
+ "raw": 33521664,
+ "palette": 36,
+ "ms": {
+  "frames": 259.9,
+  "export": 180.2
+ },
+ "peakRss": 259874816
+}

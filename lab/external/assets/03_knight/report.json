@@ -1,0 +1,23 @@
+{
+ "id": "03_knight",
+ "name": "重装騎士",
+ "k": 1.125,
+ "cell": [
+  176,
+  128
+ ],
+ "frames": 364,
+ "unique": 359,
+ "pages": 8,
+ "png": 133838,
+ "json": 17535,
+ "vramIndexed": 2198912,
+ "vramRGBA": 8795648,
+ "raw": 32800768,
+ "palette": 36,
+ "ms": {
+  "frames": 175.9,
+  "export": 198.5
+ },
+ "peakRss": 236535808
+}

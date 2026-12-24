@@ -1,0 +1,269 @@
+{
+ "k1_royal_knight@128": {
+  "id": "k1_royal_knight@128",
+  "name": "王国騎士",
+  "k": 2,
+  "method": "epx",
+  "size": [
+   102,
+   133
+  ],
+  "colors": 64,
+  "cell": [
+   352,
+   256
+  ],
+  "frames": 368,
+  "unique": 344,
+  "pages": 8,
+  "png": 319272,
+  "json": 18801,
+  "vramIndexed": 4591968,
+  "vramRGBA": 18367872,
+  "raw": 132644864,
+  "palette": 68,
+  "ms": {
+   "read": 349.6,
+   "segment": 89,
+   "restore": 100.5,
+   "complete": 461.5,
+   "frames": 1596.3,
+   "export": 391
+  },
+  "peakRss": 422535168
+ },
+ "k1_royal_knight@96": {
+  "id": "k1_royal_knight@96",
+  "name": "王国騎士",
+  "k": 1.5,
+  "method": "select",
+  "size": [
+   76,
+   99
+  ],
+  "colors": 64,
+  "cell": [
+   264,
+   192
+  ],
+  "frames": 368,
+  "unique": 360,
+  "pages": 8,
+  "png": 248425,
+  "json": 17976,
+  "vramIndexed": 2703840,
+  "vramRGBA": 10815360,
+  "raw": 74612736,
+  "palette": 68,
+  "ms": {
+   "read": 363.1,
+   "segment": 95.7,
+   "restore": 11.6,
+   "complete": 257.8,
+   "frames": 796.1,
+   "export": 280.5
+  },
+  "peakRss": 311914496
+ },
+ "k1_royal_knight@64": {
+  "id": "k1_royal_knight@64",
+  "name": "王国騎士",
+  "k": 1,
+  "method": "warp",
+  "size": [
+   51,
+   66
+  ],
+  "colors": 64,
+  "cell": [
+   176,
+   128
+  ],
+  "frames": 368,
+  "unique": 363,
+  "pages": 8,
+  "png": 102004,
+  "json": 17615,
+  "vramIndexed": 1223632,
+  "vramRGBA": 4894528,
+  "raw": 33161216,
+  "palette": 68,
+  "ms": {
+   "read": 345.3,
+   "segment": 88.8,
+   "restore": 18.5,
+   "complete": 98.9,
+   "frames": 359.8,
+   "export": 128.4
+  },
+  "peakRss": 187949056
+ },
+ "m1_sorceress@128": {
+  "id": "m1_sorceress@128",
+  "name": "女性魔法使い",
+  "k": 2,
+  "method": "epx",
+  "size": [
+   113,
+   134
+  ],
+  "colors": 64,
+  "cell": [
+   352,
+   256
+  ],
+  "frames": 372,
+  "unique": 348,
+  "pages": 8,
+  "png": 413931,
+  "json": 19283,
+  "vramIndexed": 4722720,
+  "vramRGBA": 18890880,
+  "raw": 134086656,
+  "palette": 64,
+  "ms": {
+   "read": 353.9,
+   "segment": 74.4,
+   "restore": 85.7,
+   "complete": 914.1,
+   "frames": 1521.1,
+   "export": 423.9
+  },
+  "peakRss": 433270784
+ },
+ "m1_sorceress@96": {
+  "id": "m1_sorceress@96",
+  "name": "女性魔法使い",
+  "k": 1.5,
+  "method": "select",
+  "size": [
+   84,
+   101
+  ],
+  "colors": 64,
+  "cell": [
+   264,
+   192
+  ],
+  "frames": 372,
+  "unique": 364,
+  "pages": 8,
+  "png": 245699,
+  "json": 18152,
+  "vramIndexed": 2788032,
+  "vramRGBA": 11152128,
+  "raw": 75423744,
+  "palette": 64,
+  "ms": {
+   "read": 363.9,
+   "segment": 80.7,
+   "restore": 9.7,
+   "complete": 465.6,
+   "frames": 896.2,
+   "export": 242.3
+  },
+  "peakRss": 322580480
+ },
+ "m1_sorceress@64": {
+  "id": "m1_sorceress@64",
+  "name": "女性魔法使い",
+  "k": 1,
+  "method": "warp",
+  "size": [
+   56,
+   67
+  ],
+  "colors": 63,
+  "cell": [
+   176,
+   128
+  ],
+  "frames": 372,
+  "unique": 367,
+  "pages": 8,
+  "png": 99785,
+  "json": 17840,
+  "vramIndexed": 1286768,
+  "vramRGBA": 5147072,
+  "raw": 33521664,
+  "palette": 63,
+  "ms": {
+   "read": 367.5,
+   "segment": 79.8,
+   "restore": 17.9,
+   "complete": 178.9,
+   "frames": 436.4,
+   "export": 128.1
+  },
+  "peakRss": 196251648
+ },
+ "01_swordsman": {
+  "id": "01_swordsman",
+  "name": "男性剣士",
+  "k": 1,
+  "cell": [
+   176,
+   128
+  ],
+  "frames": 364,
+  "unique": 352,
+  "pages": 8,
+  "png": 79585,
+  "json": 17528,
+  "vramIndexed": 1300224,
+  "vramRGBA": 5200896,
+  "raw": 32800768,
+  "palette": 36,
+  "ms": {
+   "frames": 123.4,
+   "export": 135.1
+  },
+  "peakRss": 202821632
+ },
+ "03_knight": {
+  "id": "03_knight",
+  "name": "重装騎士",
+  "k": 1.125,
+  "cell": [
+   176,
+   128
+  ],
+  "frames": 364,
+  "unique": 359,
+  "pages": 8,
+  "png": 133838,
+  "json": 17535,
+  "vramIndexed": 2198912,
+  "vramRGBA": 8795648,
+  "raw": 32800768,
+  "palette": 36,
+  "ms": {
+   "frames": 175.9,
+   "export": 198.5
+  },
+  "peakRss": 236535808
+ },
+ "04_mage": {
+  "id": "04_mage",
+  "name": "魔法使い",
+  "k": 1,
+  "cell": [
+   176,
+   128
+  ],
+  "frames": 372,
+  "unique": 328,
+  "pages": 8,
+  "png": 111673,
+  "json": 17781,
+  "vramIndexed": 1625872,
+  "vramRGBA": 6503488,
+  "raw": 33521664,
+  "palette": 36,
+  "ms": {
+   "frames": 259.9,
+   "export": 180.2
+  },
+  "peakRss": 259874816
+ }
+}

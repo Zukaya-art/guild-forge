@@ -1,0 +1,23 @@
+{
+    "name": "guild-forge-external-artwork-poc",
+    "private": true,
+    "version": "0.0.1",
+    "description": "技術検証 Vol.4.1: 外部 AI 原画の取り込みと解像度比較 (GUILD FORGE 本体とは独立)",
+    "type": "module",
+    "scripts": {
+        "baseline": "node tools/baseline.mjs",
+        "split": "node tools/split.mjs",
+        "bake": "node tools/bake.mjs",
+        "build": "node build.mjs",
+        "typecheck": "tsc -p tsconfig.json",
+        "test": "node tests/check.mjs"
+    },
+    "dependencies": {
+        "three": "0.170.0"
+    },
+    "devDependencies": {
+        "@types/three": "0.170.0",
+        "esbuild": "0.24.0",
+        "typescript": "5.6.3"
+    }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "01_swordsman",
+ "name": "男性剣士",
+ "k": 1,
+ "cell": [
+  176,
+  128
+ ],
+ "frames": 364,
+ "unique": 352,
+ "pages": 8,
+ "png": 79585,
+ "json": 17528,
+ "vramIndexed": 1300224,
+ "vramRGBA": 5200896,
+ "raw": 32800768,
+ "palette": 36,
+ "ms": {
+  "frames": 123.4,
+  "export": 135.1
+ },
+ "peakRss": 202821632
+}
