@@ -1,0 +1,136 @@
+{
+ "schema": "guildforge.rig/1",
+ "id": "02_swordswoman",
+ "size": [
+  58,
+  65
+ ],
+ "kit": {
+  "weapon": "sword",
+  "shield": true,
+  "cape": false,
+  "hair": true,
+  "quiver": false,
+  "robe": false
+ },
+ "joints": {
+  "top": [
+   33,
+   2
+  ],
+  "neck": [
+   33,
+   28.5
+  ],
+  "hip": [
+   33,
+   46.5
+  ],
+  "soleB": [
+   25.5,
+   61
+  ],
+  "soleF": [
+   40.5,
+   61
+  ],
+  "sh": [
+   22.5,
+   32
+  ],
+  "el": [
+   23,
+   37
+  ],
+  "ha": [
+   18,
+   45
+  ],
+  "sh2": [
+   43.5,
+   32
+  ],
+  "el2": [
+   48,
+   38.5
+  ],
+  "ha2": [
+   50.5,
+   43.5
+  ],
+  "grip": [
+   18,
+   45
+  ],
+  "tip": [
+   3,
+   62
+  ],
+  "shield": [
+   49,
+   40.5
+  ]
+ },
+ "order": [
+  "quiver",
+  "cape",
+  "hair",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l",
+  "shield",
+  "extra"
+ ],
+ "parts": [
+  "hair",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "shield"
+ ],
+ "palette": [
+  "#1b0f1f",
+  "#391947",
+  "#efb6db",
+  "#6c3377",
+  "#ca7fc0",
+  "#492b13",
+  "#fde398",
+  "#ecba57",
+  "#9a519e",
+  "#c68933",
+  "#f9daaf",
+  "#f0c08f",
+  "#db9b67",
+  "#29191b",
+  "#fefefe",
+  "#3985c7",
+  "#6a3929",
+  "#bf5959",
+  "#1c1f28",
+  "#494b5f",
+  "#f7fafc",
+  "#dce1e7",
+  "#b8bdcb",
+  "#757d8f",
+  "#58d0e0",
+  "#0e2b33",
+  "#99deca",
+  "#55b0aa",
+  "#2e8186",
+  "#9a9fb1",
+  "#8d5a21",
+  "#1c545f"
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "guildforge.rig/1",
+ "id": "05_archer",
+ "size": [
+  59,
+  69
+ ],
+ "kit": {
+  "weapon": "bow",
+  "shield": false,
+  "cape": true,
+  "hair": false,
+  "quiver": true,
+  "robe": false
+ },
+ "joints": {
+  "top": [
+   31,
+   4
+  ],
+  "neck": [
+   31,
+   31.5
+  ],
+  "hip": [
+   31,
+   51
+  ],
+  "soleB": [
+   22,
+   66
+  ],
+  "soleF": [
+   40.5,
+   66
+  ],
+  "sh": [
+   17,
+   37
+  ],
+  "el": [
+   15,
+   45
+  ],
+  "ha": [
+   12,
+   55
+  ],
+  "sh2": [
+   37,
+   37
+  ],
+  "el2": [
+   41,
+   45
+  ],
+  "ha2": [
+   51,
+   41
+  ],
+  "grip": [
+   51,
+   41
+  ],
+  "tip": [
+   46,
+   14
+  ],
+  "shield": [
+   50,
+   46
+  ]
+ },
+ "order": [
+  "quiver",
+  "cape",
+  "hair",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l",
+  "shield",
+  "extra"
+ ],
+ "parts": [
+  "quiver",
+  "cape",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l"
+ ],
+ "palette": [
+  "#13110f",
+  "#122319",
+  "#9bc57f",
+  "#27472d",
+  "#639759",
+  "#3e6d3f",
+  "#f29d86",
+  "#7d595b",
+  "#201311",
+  "#291710",
+  "#d5624f",
+  "#593b43",
+  "#a47441",
+  "#34251f",
+  "#e7b17d",
+  "#d6d6de",
+  "#a63933",
+  "#d3935f",
+  "#597999",
+  "#b57347",
+  "#4a291d",
+  "#fefefe",
+  "#bf872f",
+  "#bb8957",
+  "#6e432b",
+  "#95623d",
+  "#e5ce95",
+  "#c0a367",
+  "#967849",
+  "#edbb57",
+  "#6a5333",
+  "#997571"
+ ]
+}

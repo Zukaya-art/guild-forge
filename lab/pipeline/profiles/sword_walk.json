@@ -1,0 +1,7 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "sword_walk",
+ "extends": "D_march",
+ "name": "剣士・通常",
+ "driver": "armed"
+}

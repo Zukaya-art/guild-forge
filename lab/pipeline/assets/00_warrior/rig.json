@@ -1,0 +1,136 @@
+{
+ "schema": "guildforge.rig/1",
+ "id": "00_warrior",
+ "size": [
+  59,
+  62
+ ],
+ "kit": {
+  "weapon": "sword",
+  "shield": true,
+  "cape": true,
+  "hair": false,
+  "quiver": false,
+  "robe": false
+ },
+ "joints": {
+  "top": [
+   33,
+   2
+  ],
+  "neck": [
+   33,
+   27
+  ],
+  "hip": [
+   33.5,
+   44
+  ],
+  "soleB": [
+   24.5,
+   57
+  ],
+  "soleF": [
+   42.5,
+   57
+  ],
+  "sh": [
+   22,
+   29
+  ],
+  "el": [
+   17.5,
+   37
+  ],
+  "ha": [
+   13.5,
+   43
+  ],
+  "sh2": [
+   41,
+   28
+  ],
+  "el2": [
+   38.5,
+   37.5
+  ],
+  "ha2": [
+   41.5,
+   42
+  ],
+  "grip": [
+   13.5,
+   43
+  ],
+  "tip": [
+   1.5,
+   57
+  ],
+  "shield": [
+   49.5,
+   39
+  ]
+ },
+ "order": [
+  "quiver",
+  "cape",
+  "hair",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l",
+  "shield",
+  "extra"
+ ],
+ "parts": [
+  "cape",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "shield"
+ ],
+ "palette": [
+  "#693f32",
+  "#54332a",
+  "#905f41",
+  "#774a38",
+  "#84513a",
+  "#3d2928",
+  "#241d25",
+  "#b47f48",
+  "#a27242",
+  "#c28b51",
+  "#e4b16c",
+  "#f0be7d",
+  "#d8a65f",
+  "#181116",
+  "#f7cc93",
+  "#cf9a53",
+  "#bd9f79",
+  "#bbb7b5",
+  "#2e2b40",
+  "#e4d4c0",
+  "#ebe9e2",
+  "#3e4263",
+  "#a0a0a7",
+  "#f3f2f0",
+  "#4a63a3",
+  "#545264",
+  "#453e4c",
+  "#7b7882",
+  "#8c8c95",
+  "#606277",
+  "#d8d7d6",
+  "#f8e6b2"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "staff_walk",
+ "extends": "D_march",
+ "name": "魔法使い・通常",
+ "driver": "armed",
+ "description": "杖を 1 歩おきに地面へ突いて歩く。突いている間、杖の先は動かない",
+ "gait": {
+  "cadence": 2.3,
+  "stride": 11.48,
+  "footLift": 2.2,
+  "heelStrike": -8,
+  "toeOff": 24
+ },
+ "body": {
+  "lean": 3,
+  "leanIdle": 1,
+  "bob": 0.8,
+  "weight": 1,
+  "shoulderTwist": 3
+ },
+ "arm": {
+  "swing": 5
+ },
+ "cloth": {
+  "capeTrail": 2.4,
+  "capeSway": 1.4,
+  "capeWave": 1
+ },
+ "equip": {
+  "mode": "plant",
+  "hem": 0.55
+ },
+ "run": {
+  "body": {
+   "lean": 8
+  },
+  "equip": {
+   "mode": "raise",
+   "handUp": 5,
+   "handForward": 2,
+   "tilt": 14,
+   "offForward": 2,
+   "offUp": 4,
+   "hem": 0.8
+  }
+ }
+}

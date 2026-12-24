@@ -1,0 +1,7 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "sword_guard",
+ "extends": "E_guard_v2",
+ "name": "剣士・戦闘",
+ "driver": "armed"
+}

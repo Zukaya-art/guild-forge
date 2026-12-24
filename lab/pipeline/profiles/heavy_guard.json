@@ -1,0 +1,43 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "heavy_guard",
+ "extends": "E_guard_v2",
+ "name": "重装騎士・戦闘",
+ "driver": "armed",
+ "description": "大槌を肩の高さに構え、大盾を前に出して重く進む",
+ "gait": {
+  "cadence": 2.4,
+  "stride": 11,
+  "footLift": 2.4,
+  "kneeFlex": 1
+ },
+ "body": {
+  "bob": 1.2,
+  "lean": 5,
+  "leanIdle": 3.5,
+  "weight": 2.2,
+  "inertia": 1.8,
+  "shoulderTwist": 3
+ },
+ "arm": {
+  "swing": 2,
+  "upperForward": -6,
+  "elbow": 40
+ },
+ "weapon": {
+  "hold": 92,
+  "mass": 3
+ },
+ "shield": {
+  "forward": 4,
+  "up": 2,
+  "inward": 1,
+  "sway": 0.4,
+  "mass": 3.5
+ },
+ "run": {
+  "body": {
+   "lean": 8
+  }
+ }
+}

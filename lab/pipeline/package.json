@@ -1,0 +1,22 @@
+{
+  "name": "guild-forge-character-pipeline-poc",
+  "private": true,
+  "version": "0.0.1",
+  "description": "技術検証 Vol.4: 原画 1 枚からゲーム用アニメーションを作る制作工程 (GUILD FORGE 本体とは独立)",
+  "type": "module",
+  "scripts": {
+    "art": "python3 art/characters.py",
+    "run": "node tools/run.mjs",
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node tests/check.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "esbuild": "0.24.0",
+    "typescript": "5.6.3"
+  }
+}

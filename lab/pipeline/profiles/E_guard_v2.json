@@ -1,0 +1,28 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "E_guard_v2",
+ "extends": "E_guard",
+ "name": "E 戦闘警戒 (実機採用候補)",
+ "driver": "armed",
+ "status": "candidate",
+ "description": "Vol.3.1 の実機評価で自然に見えた値。書いていない項目は E_guard を引き継ぐ",
+ "gait": {
+  "cadence": 3
+ },
+ "body": {
+  "bob": 1.05,
+  "lean": 8.5
+ },
+ "arm": {
+  "swing": 4
+ },
+ "weapon": {
+  "sway": 0
+ },
+ "shield": {
+  "sway": 0.6
+ },
+ "cloth": {
+  "capeSway": 1.6
+ }
+}

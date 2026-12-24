@@ -1,0 +1,8 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "heavy_walk",
+ "extends": "draft_heavy_knight",
+ "name": "重装騎士・通常",
+ "driver": "armed",
+ "status": "job"
+}

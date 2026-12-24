@@ -1,0 +1,30 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "bow_walk",
+ "extends": "draft_scout",
+ "name": "弓兵・通常",
+ "driver": "armed",
+ "status": "job",
+ "description": "弓は左手に下げ、空いた右腕を振る",
+ "arm": {
+  "swing": 12,
+  "elbow": 4
+ },
+ "equip": {
+  "mode": "bow",
+  "offForward": 2,
+  "offUp": -1
+ },
+ "run": {
+  "arm": {
+   "swing": 20,
+   "elbow": 40
+  },
+  "equip": {
+   "mode": "bow",
+   "offForward": 4,
+   "offUp": 2,
+   "tilt": 12
+  }
+ }
+}

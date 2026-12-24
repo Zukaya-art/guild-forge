@@ -1,0 +1,114 @@
+{
+ "01_swordsman": {
+  "auto": 87.2,
+  "kpEdits": 0,
+  "afterKp": 87.2,
+  "taps": 45,
+  "final": 96.9,
+  "tapsTo90": 4,
+  "tapsTo95": 23,
+  "tapsTo97": null,
+  "iou": {
+   "head": 0.99,
+   "arm_u": 0.91,
+   "torso": 0.91,
+   "arm2": 0.82,
+   "shield": 0.96,
+   "arm_l": 0.89,
+   "weapon": 0.96,
+   "leg_b": 0.92,
+   "leg_f": 0.87
+  },
+  "rejected": 15
+ },
+ "02_swordswoman": {
+  "auto": 79,
+  "kpEdits": 3,
+  "afterKp": 84.3,
+  "taps": 36,
+  "final": 94.9,
+  "tapsTo90": 18,
+  "tapsTo95": null,
+  "tapsTo97": null,
+  "iou": {
+   "head": 0.96,
+   "hair": 0.79,
+   "arm2": 0.78,
+   "arm_u": 0.81,
+   "torso": 0.91,
+   "shield": 0.94,
+   "arm_l": 0.75,
+   "weapon": 0.91,
+   "leg_b": 0.87,
+   "leg_f": 0.91
+  },
+  "rejected": 24
+ },
+ "03_knight": {
+  "auto": 79.5,
+  "kpEdits": 7,
+  "afterKp": 81.6,
+  "taps": 26,
+  "final": 94.9,
+  "tapsTo90": 7,
+  "tapsTo95": null,
+  "tapsTo97": null,
+  "iou": {
+   "head": 0.94,
+   "arm2": 0.71,
+   "arm_u": 0.86,
+   "shield": 0.97,
+   "torso": 0.9,
+   "arm_l": 0.8,
+   "cape": 0.68,
+   "weapon": 0.88,
+   "leg_b": 0.86,
+   "leg_f": 0.88
+  },
+  "rejected": 35
+ },
+ "04_mage": {
+  "auto": 78.9,
+  "kpEdits": 8,
+  "afterKp": 84.1,
+  "taps": 56,
+  "final": 98.1,
+  "tapsTo90": 7,
+  "tapsTo95": 27,
+  "tapsTo97": 45,
+  "iou": {
+   "head": 0.98,
+   "weapon": 0.97,
+   "arm_u": 0.92,
+   "arm2": 0.96,
+   "arm_l": 0.96,
+   "torso": 0.96,
+   "leg_b": 0.79,
+   "leg_f": 0.83
+  },
+  "rejected": 5
+ },
+ "05_archer": {
+  "auto": 74,
+  "kpEdits": 8,
+  "afterKp": 74.9,
+  "taps": 44,
+  "final": 94.8,
+  "tapsTo90": 24,
+  "tapsTo95": null,
+  "tapsTo97": null,
+  "iou": {
+   "head": 0.96,
+   "quiver": 0.93,
+   "weapon": 0.93,
+   "arm_u": 0.77,
+   "torso": 0.87,
+   "arm2": 0.8,
+   "cape": 0.48,
+   "arm_l": 0.89,
+   "leg_f": 0.92,
+   "leg_b": 0.93
+  },
+  "rejected": 17
+ }
+}

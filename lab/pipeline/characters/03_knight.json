@@ -1,0 +1,182 @@
+{
+ "schema": "guildforge.character/1",
+ "id": "03_knight",
+ "name": "重装騎士",
+ "job": "重装騎士",
+ "kit": {
+  "weapon": "sword",
+  "shield": true,
+  "cape": true,
+  "hair": false,
+  "quiver": false,
+  "robe": false
+ },
+ "edits": {
+  "kp": {
+   "neck": [
+    46,
+    32
+   ],
+   "sh": [
+    26,
+    33
+   ],
+   "el": [
+    27,
+    42
+   ],
+   "ha": [
+    22,
+    51
+   ],
+   "grip": [
+    22,
+    51
+   ],
+   "tip": [
+    9,
+    64
+   ],
+   "sh2": [
+    62,
+    32
+   ]
+  },
+  "seeds": [
+   [
+    80,
+    31,
+    "shield"
+   ],
+   [
+    66,
+    64,
+    "shield"
+   ],
+   [
+    32,
+    56,
+    "torso"
+   ],
+   [
+    62,
+    33,
+    "shield"
+   ],
+   [
+    32,
+    52,
+    "torso"
+   ],
+   [
+    33,
+    49,
+    "torso"
+   ],
+   [
+    24,
+    58,
+    "cape"
+   ],
+   [
+    78,
+    29,
+    "shield"
+   ],
+   [
+    34,
+    59,
+    "torso"
+   ],
+   [
+    33,
+    46,
+    "torso"
+   ],
+   [
+    67,
+    31,
+    "shield"
+   ],
+   [
+    28,
+    41,
+    "arm_l"
+   ],
+   [
+    61,
+    32,
+    "shield"
+   ],
+   [
+    37,
+    31,
+    "torso"
+   ],
+   [
+    36,
+    31,
+    "arm_u"
+   ],
+   [
+    56,
+    31,
+    "torso"
+   ],
+   [
+    38,
+    33,
+    "torso"
+   ],
+   [
+    34,
+    47,
+    "torso"
+   ],
+   [
+    48,
+    59,
+    "leg_f"
+   ],
+   [
+    42,
+    33,
+    "torso"
+   ],
+   [
+    27,
+    56,
+    "leg_b"
+   ],
+   [
+    36,
+    60,
+    "torso"
+   ],
+   [
+    61,
+    42,
+    "shield"
+   ],
+   [
+    27,
+    40,
+    "arm_l"
+   ],
+   [
+    63,
+    26,
+    "arm2_u"
+   ],
+   [
+    33,
+    60,
+    "torso"
+   ]
+  ]
+ },
+ "profiles": {
+  "walk": "heavy_walk",
+  "guard": "heavy_guard"
+ }
+}

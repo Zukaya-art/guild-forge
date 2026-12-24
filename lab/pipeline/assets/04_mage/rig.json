@@ -1,0 +1,135 @@
+{
+ "schema": "guildforge.rig/1",
+ "id": "04_mage",
+ "size": [
+  58,
+  82
+ ],
+ "kit": {
+  "weapon": "staff",
+  "shield": false,
+  "cape": false,
+  "hair": false,
+  "quiver": false,
+  "robe": true
+ },
+ "joints": {
+  "top": [
+   30.5,
+   2
+  ],
+  "neck": [
+   32,
+   38
+  ],
+  "hip": [
+   30.5,
+   53
+  ],
+  "soleB": [
+   21,
+   79
+  ],
+  "soleF": [
+   40.5,
+   79
+  ],
+  "sh": [
+   23,
+   40
+  ],
+  "el": [
+   19,
+   48
+  ],
+  "ha": [
+   9,
+   48
+  ],
+  "sh2": [
+   41,
+   40
+  ],
+  "el2": [
+   47,
+   49
+  ],
+  "ha2": [
+   52,
+   59
+  ],
+  "grip": [
+   9,
+   48
+  ],
+  "tip": [
+   8.5,
+   3
+  ],
+  "shield": [
+   54,
+   54.5
+  ]
+ },
+ "order": [
+  "quiver",
+  "cape",
+  "hair",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l",
+  "shield",
+  "extra"
+ ],
+ "parts": [
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l"
+ ],
+ "palette": [
+  "#0e091b",
+  "#190f33",
+  "#291710",
+  "#9f81d4",
+  "#1a1034",
+  "#c4955b",
+  "#a57441",
+  "#7451b0",
+  "#7c522f",
+  "#a082d6",
+  "#0e3949",
+  "#fefefe",
+  "#a6eff3",
+  "#57c5d9",
+  "#2988a5",
+  "#a183d7",
+  "#513587",
+  "#ecba57",
+  "#331f5b",
+  "#fadbaf",
+  "#f0c190",
+  "#6a3929",
+  "#7951bf",
+  "#da9b67",
+  "#696d83",
+  "#edeff5",
+  "#cfd3df",
+  "#a7acbf",
+  "#c68833",
+  "#6d432b",
+  "#22130e",
+  "#94613d"
+ ]
+}

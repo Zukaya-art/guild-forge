@@ -1,0 +1,26 @@
+{
+ "schema": "guildforge.motion-profile/1",
+ "id": "light_sword_walk",
+ "extends": "D_march",
+ "name": "軽装剣士・通常",
+ "driver": "armed",
+ "description": "細剣。軽い体重移動と髪の揺れ",
+ "gait": {
+  "cadence": 2.7,
+  "stride": 9.78,
+  "heelStrike": -12
+ },
+ "body": {
+  "weight": 0.9,
+  "pelvisTwist": 8,
+  "shoulderTwist": 4
+ },
+ "cloth": {
+  "capeTrail": 2.4,
+  "capeSway": 1.6,
+  "capeWave": 1.2
+ },
+ "weapon": {
+  "mass": 0.8
+ }
+}

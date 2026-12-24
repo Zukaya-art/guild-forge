@@ -1,0 +1,135 @@
+{
+ "schema": "guildforge.rig/1",
+ "id": "01_swordsman",
+ "size": [
+  64,
+  66
+ ],
+ "kit": {
+  "weapon": "sword",
+  "shield": true,
+  "cape": false,
+  "hair": false,
+  "quiver": false,
+  "robe": false
+ },
+ "joints": {
+  "top": [
+   33.5,
+   2
+  ],
+  "neck": [
+   33.5,
+   29
+  ],
+  "hip": [
+   33.5,
+   48
+  ],
+  "soleB": [
+   25.5,
+   63
+  ],
+  "soleF": [
+   41,
+   63
+  ],
+  "sh": [
+   22.5,
+   33
+  ],
+  "el": [
+   19.5,
+   41
+  ],
+  "ha": [
+   17,
+   46.5
+  ],
+  "sh2": [
+   44,
+   33
+  ],
+  "el2": [
+   48.5,
+   40
+  ],
+  "ha2": [
+   51.5,
+   44.5
+  ],
+  "grip": [
+   17,
+   46.5
+  ],
+  "tip": [
+   6,
+   62
+  ],
+  "shield": [
+   51.5,
+   42.5
+  ]
+ },
+ "order": [
+  "quiver",
+  "cape",
+  "hair",
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "arm2_l",
+  "shield",
+  "extra"
+ ],
+ "parts": [
+  "leg_b",
+  "leg_f",
+  "torso",
+  "arm2_u",
+  "head",
+  "arm_u",
+  "weapon",
+  "arm_l",
+  "shield"
+ ],
+ "palette": [
+  "#190c11",
+  "#5b3913",
+  "#fceaa2",
+  "#edca65",
+  "#9e6d23",
+  "#d09e3b",
+  "#f9daaf",
+  "#f0c290",
+  "#6a3929",
+  "#895b1f",
+  "#da9d66",
+  "#231410",
+  "#f5f8fa",
+  "#3e7949",
+  "#94603d",
+  "#bb8756",
+  "#390e15",
+  "#eb7f67",
+  "#cf514b",
+  "#a63139",
+  "#492b18",
+  "#1c1f28",
+  "#ecbb57",
+  "#c68933",
+  "#d8dde3",
+  "#731d25",
+  "#a7aebc",
+  "#bec5cf",
+  "#737b8c",
+  "#6d442b",
+  "#939bab",
+  "#464b5c"
+ ]
+}

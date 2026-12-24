@@ -1,0 +1,121 @@
+{
+ "schema": "guildforge.character/1",
+ "id": "00_warrior",
+ "name": "既存戦士",
+ "job": "戦士",
+ "kit": {
+  "weapon": "sword",
+  "shield": true,
+  "cape": true,
+  "hair": false,
+  "quiver": false,
+  "robe": false
+ },
+ "edits": {
+  "kp": {
+   "top": [
+    33,
+    2
+   ],
+   "neck": [
+    33,
+    27
+   ],
+   "hip": [
+    33.5,
+    44
+   ],
+   "soleB": [
+    24.5,
+    57
+   ],
+   "soleF": [
+    42.5,
+    57
+   ],
+   "sh": [
+    22,
+    29
+   ],
+   "el": [
+    17.5,
+    37
+   ],
+   "ha": [
+    13.5,
+    43
+   ],
+   "grip": [
+    13.5,
+    43
+   ],
+   "tip": [
+    1.5,
+    57
+   ],
+   "sh2": [
+    41,
+    28
+   ],
+   "shield": [
+    49.5,
+    39
+   ]
+  },
+  "seeds": [
+   [
+    19,
+    50,
+    "cape"
+   ],
+   [
+    19,
+    52,
+    "cape"
+   ],
+   [
+    17,
+    53,
+    "cape"
+   ],
+   [
+    34,
+    51,
+    "cape"
+   ],
+   [
+    43,
+    38,
+    "shield"
+   ],
+   [
+    44,
+    47,
+    "shield"
+   ],
+   [
+    47,
+    50,
+    "shield"
+   ],
+   [
+    34,
+    28,
+    "torso"
+   ],
+   [
+    25,
+    49,
+    "leg_b"
+   ]
+  ]
+ },
+ "source": "../../warrior/source/warrior_original.png",
+ "ingest": {
+  "cell": 3.88
+ },
+ "profiles": {
+  "walk": "sword_walk",
+  "guard": "sword_guard"
+ }
+}
