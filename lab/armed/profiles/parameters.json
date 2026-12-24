@@ -1,0 +1,54 @@
+{
+  "schema": "guildforge.motion-parameters/1",
+  "note": "プロファイルの各項目の意味・単位・調整範囲。UI (プレビュー) も Godot のインスペクターもこの表から作れる。quick = 簡易調整に出す項目",
+  "groups": [
+    { "id": "gait", "name": "歩き方", "params": [
+      { "path": "gait.cadence", "name": "歩調", "unit": "歩/秒", "min": 1.8, "max": 3.6, "step": 0.05, "quick": true, "help": "1 秒に何歩あるくか" },
+      { "path": "gait.stride", "name": "歩幅", "unit": "px", "min": 7, "max": 13, "step": 0.1, "help": "1 歩で進む距離 (1 マス = 48px)。「同じ速度で比較」中は歩調から自動で決まる" },
+      { "path": "gait.stanceRatio", "name": "接地している割合", "unit": "", "min": 0.55, "max": 0.7, "step": 0.01, "help": "大きいほど両足が着いている時間が長く、慎重に見える" },
+      { "path": "gait.footLift", "name": "足の持ち上げ", "unit": "px", "min": 1.5, "max": 6, "step": 0.1, "help": "" },
+      { "path": "gait.heelStrike", "name": "踵からの着地", "unit": "度", "min": -25, "max": 0, "step": 1, "help": "0 に近いほど足裏全体で静かに置く" },
+      { "path": "gait.toeOff", "name": "つま先の蹴り出し", "unit": "度", "min": 10, "max": 50, "step": 1, "help": "" },
+      { "path": "gait.kneeFlex", "name": "膝の屈伸 (腰の低さ)", "unit": "px", "min": 0, "max": 3.5, "step": 0.1, "help": "常に膝を曲げておく量" }
+    ] },
+    { "id": "body", "name": "体", "params": [
+      { "path": "body.bob", "name": "身体の上下動", "unit": "倍", "min": 0, "max": 2.5, "step": 0.05, "quick": true, "help": "1 = Vol.3 方式B と同じ" },
+      { "path": "body.lean", "name": "前傾姿勢", "unit": "度", "min": -4, "max": 18, "step": 0.5, "quick": true, "help": "移動中の上体の傾き" },
+      { "path": "body.leanIdle", "name": "前傾 (待機中)", "unit": "度", "min": -4, "max": 15, "step": 0.5, "help": "" },
+      { "path": "body.shoulderTwist", "name": "肩の回転", "unit": "度", "min": 0, "max": 15, "step": 0.5, "help": "左右の肩が交互に前へ出る" },
+      { "path": "body.pelvisTwist", "name": "骨盤の回転", "unit": "度", "min": 0, "max": 15, "step": 0.5, "help": "前に出る脚の腰が前へ出る" },
+      { "path": "body.headStabilize", "name": "頭の安定", "unit": "", "min": 0, "max": 1, "step": 0.1, "help": "1 = 目線の高さをほぼ保つ" },
+      { "path": "body.lookAround", "name": "周囲を見る (待機中)", "unit": "px", "min": 0, "max": 2, "step": 0.5, "help": "" },
+      { "path": "body.weight", "name": "装備の重量感", "unit": "倍", "min": 0.5, "max": 2.5, "step": 0.1, "help": "着地の沈み込みが増える" },
+      { "path": "body.inertia", "name": "遅延・慣性", "unit": "倍", "min": 0.3, "max": 3, "step": 0.1, "help": "剣・盾・頭・マントが遅れてついてくる度合い" }
+    ] },
+    { "id": "arm", "name": "剣の腕", "params": [
+      { "path": "arm.swing", "name": "腕の振り幅", "unit": "度", "min": 0, "max": 20, "step": 0.5, "quick": true, "help": "" },
+      { "path": "arm.upperForward", "name": "上腕を前へ", "unit": "度", "min": -20, "max": 50, "step": 1, "help": "" },
+      { "path": "arm.elbow", "name": "肘の角度", "unit": "度", "min": -20, "max": 110, "step": 1, "help": "0 = 自然に下ろした腕" }
+    ] },
+    { "id": "weapon", "name": "剣", "params": [
+      { "path": "weapon.hold", "name": "剣の保持角度", "unit": "度", "min": -40, "max": 160, "step": 1, "help": "0 = 元絵の角度 (切っ先が斜め下) / 110 前後 = 切っ先が上" },
+      { "path": "weapon.sway", "name": "剣の揺れ幅", "unit": "度", "min": 0, "max": 20, "step": 0.5, "quick": true, "help": "歩行中に剣先が振れる最大角度 (片側)" },
+      { "path": "weapon.mass", "name": "剣の重さ", "unit": "倍", "min": 0.3, "max": 4, "step": 0.1, "help": "重いほどゆっくり遅れて揺れる" }
+    ] },
+    { "id": "shield", "name": "盾", "params": [
+      { "path": "shield.forward", "name": "盾を前へ", "unit": "px", "min": -4, "max": 12, "step": 0.5, "help": "" },
+      { "path": "shield.up", "name": "盾を上へ", "unit": "px", "min": -4, "max": 12, "step": 0.5, "help": "" },
+      { "path": "shield.inward", "name": "盾を体の中心へ", "unit": "px", "min": -4, "max": 10, "step": 0.5, "help": "" },
+      { "path": "shield.tilt", "name": "盾の傾き", "unit": "度", "min": -20, "max": 20, "step": 1.5, "help": "" },
+      { "path": "shield.sway", "name": "盾の揺れ幅", "unit": "px", "min": 0, "max": 6, "step": 0.1, "quick": true, "help": "1px 未満はほぼ体に固定" },
+      { "path": "shield.swayTilt", "name": "盾の揺れ (傾き)", "unit": "度", "min": 0, "max": 12, "step": 0.5, "help": "" },
+      { "path": "shield.mass", "name": "盾の重さ", "unit": "倍", "min": 0.3, "max": 4, "step": 0.1, "help": "" }
+    ] },
+    { "id": "cloth", "name": "マント・髪", "params": [
+      { "path": "cloth.capeSway", "name": "マントの揺れ幅", "unit": "px", "min": 0, "max": 6, "step": 0.1, "quick": true, "help": "裾が前後に振れる量" },
+      { "path": "cloth.capeTrail", "name": "マントのなびき", "unit": "px", "min": 0, "max": 6, "step": 0.1, "help": "進行方向の後ろへ流れる量" },
+      { "path": "cloth.capeWave", "name": "マントの波打ち", "unit": "px", "min": 0, "max": 4, "step": 0.1, "help": "" },
+      { "path": "cloth.hair", "name": "髪の揺れ", "unit": "", "min": 0, "max": 1, "step": 0.1, "help": "体が沈んだ後に毛先が下がる" }
+    ] },
+    { "id": "stance", "name": "立ち方", "params": [
+      { "path": "stance.footSpread", "name": "待機時の足の開き", "unit": "px", "min": 0, "max": 4, "step": 0.5, "help": "0 = 両足をそろえる。開くと後ろ足から踏み出す" }
+    ] }
+  ]
+}

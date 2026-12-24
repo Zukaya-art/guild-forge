@@ -1,0 +1,13 @@
+{
+  "schema": "guildforge.motion-profile/1",
+  "id": "E_guard", "extends": "D_march", "name": "E 戦闘警戒・歩行", "driver": "armed",
+  "description": "戦闘中のマス移動。剣を立てて構え、盾を体の前に上げ、少し前傾して短い歩幅で足早に進む。目線の高さを保つ",
+  "gait": { "cadence": 3.0, "stride": 8.8, "stanceRatio": 0.65, "footLift": 2.6, "heelStrike": -8, "toeOff": 28, "kneeFlex": 1.3 },
+  "body": { "bob": 0.6, "lean": 8, "leanIdle": 6, "shoulderTwist": 2, "pelvisTwist": 4, "headStabilize": 0.9, "lookAround": 1, "weight": 1.1 },
+  "arm": { "swing": 1, "upperForward": -8, "elbow": 62 },
+  "weapon": { "hold": 106, "sway": 1.5, "mass": 1 },
+  "shield": { "forward": 4, "up": 4, "inward": 2, "sway": 0.4, "inFront": true },
+  "cloth": { "capeTrail": 2.6, "capeSway": 0.8, "capeWave": 0.8 },
+  "stance": { "footSpread": 2.5, "idleFrames": 24 },
+  "run": { "body": { "lean": 13 }, "arm": { "swing": 3, "elbow": 66 }, "weapon": { "sway": 3 }, "shield": { "up": 4, "sway": 0.8 }, "cloth": { "capeTrail": 5, "capeWave": 1.8 } }
+}

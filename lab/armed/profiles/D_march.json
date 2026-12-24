@@ -1,0 +1,13 @@
+{
+  "schema": "guildforge.motion-profile/1",
+  "id": "D_march", "name": "D 武装・通常歩行", "driver": "armed",
+  "description": "剣と盾を持った兵士がふだん移動するときの歩き方。剣は下げたまま体の脇で保ち、盾は体に固定。肩・腰・膝・マントは普通に動く",
+  "gait": { "cadence": 2.5, "stride": 10.56, "stanceRatio": 0.63, "footLift": 3.2, "heelStrike": -16, "toeOff": 36, "kneeFlex": 0.2 },
+  "body": { "bob": 1, "lean": 2, "leanIdle": 0, "shoulderTwist": 5, "pelvisTwist": 6, "headStabilize": 0.3, "lookAround": 0, "weight": 1.3, "inertia": 1 },
+  "arm": { "swing": 3, "upperForward": 0, "elbow": 6 },
+  "weapon": { "hold": 0, "sway": 1.5, "mass": 1.4 },
+  "shield": { "forward": 0, "up": 0, "inward": 0.5, "tilt": 0, "sway": 0.5, "swayTilt": 0, "mass": 2, "inFront": false },
+  "cloth": { "capeTrail": 2, "capeSway": 1, "capeWave": 1, "hair": 0.8 },
+  "stance": { "footSpread": 0, "idleFrames": 8 },
+  "run": { "body": { "lean": 9 }, "arm": { "swing": 7, "elbow": 30 }, "weapon": { "sway": 3 }, "shield": { "up": 1.5, "sway": 1 }, "cloth": { "capeTrail": 4.5, "capeWave": 1.8 } }
+}

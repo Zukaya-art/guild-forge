@@ -1,0 +1,10 @@
+{
+  "schema": "guildforge.motion-profile/1", "id": "draft_civilian", "extends": "D_march", "status": "draft",
+  "name": "試案: 一般市民", "driver": "armed",
+  "description": "設計確認用の試案 (絵は戦士のまま)。装備を気にしない歩き方: 腕を普通に振る。武器を持たない絵で使う想定",
+  "gait": { "cadence": 2.4, "stride": 11, "stanceRatio": 0.62, "footLift": 3.2, "heelStrike": -18, "toeOff": 38, "kneeFlex": 0 },
+  "body": { "bob": 1.1, "lean": 0, "shoulderTwist": 7, "pelvisTwist": 8, "weight": 0.8, "headStabilize": 0.2 },
+  "arm": { "swing": 14, "elbow": 8 },
+  "weapon": { "sway": 8, "mass": 0.6 }, "shield": { "sway": 2, "swayTilt": 3, "mass": 0.6 },
+  "cloth": { "capeSway": 1.6 }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "guildforge.motion-profile/1", "id": "draft_heavy_knight", "extends": "D_march", "status": "draft",
+  "name": "試案: 重装騎士", "driver": "armed",
+  "description": "設計確認用の試案 (絵は戦士のまま)。重い鎧: ゆっくり大きく沈み、腕はほとんど振らない",
+  "gait": { "cadence": 2.15, "stride": 12.3, "stanceRatio": 0.67, "footLift": 2.4, "heelStrike": -8, "toeOff": 26, "kneeFlex": 0.8 },
+  "body": { "bob": 1.5, "lean": 3, "shoulderTwist": 8, "pelvisTwist": 4, "headStabilize": 0, "weight": 2.2, "inertia": 1.8 },
+  "arm": { "swing": 1.5, "elbow": 10 },
+  "weapon": { "sway": 1, "mass": 2.5 },
+  "shield": { "up": 2, "forward": 2, "sway": 0.8, "mass": 3 },
+  "cloth": { "capeSway": 0.6, "capeWave": 0.5 }
+}

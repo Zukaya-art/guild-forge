@@ -1,0 +1,12 @@
+{
+  "schema": "guildforge.motion-profile/1",
+  "id": "B_vol3", "name": "B 骨格方式 (Vol.3)", "driver": "vol3",
+  "description": "Vol.3 方式B と同じ計算式で動かす比較・非回帰用。driver が vol3 の間は gait 以外の値は使われない",
+  "gait": { "cadence": 2.64, "stride": 10, "stanceRatio": 0.62, "footLift": 3.4, "heelStrike": -16, "toeOff": 38, "kneeFlex": 0 },
+  "body": { "bob": 1, "lean": 0, "leanIdle": 0, "shoulderTwist": 0, "pelvisTwist": 0, "headStabilize": 0, "lookAround": 0, "weight": 1, "inertia": 1 },
+  "arm": { "swing": 7, "upperForward": 0, "elbow": 0 },
+  "weapon": { "hold": 0, "sway": 5, "mass": 1 },
+  "shield": { "forward": 0, "up": 0, "inward": 0, "tilt": 0, "sway": 2, "swayTilt": 1.5, "mass": 1, "inFront": false },
+  "cloth": { "capeTrail": 2, "capeSway": 1, "capeWave": 0, "hair": 0 },
+  "stance": { "footSpread": 0, "idleFrames": 8 }
+}

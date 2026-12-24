@@ -1,0 +1,11 @@
+{
+  "schema": "guildforge.motion-profile/1", "id": "draft_scout", "extends": "E_guard", "status": "draft",
+  "name": "試案: 斥候", "driver": "armed",
+  "description": "設計確認用の試案 (絵は戦士のまま)。低く前傾し、踵を鳴らさず小刻みに進む。剣は後ろ下に隠す",
+  "gait": { "cadence": 3.3, "stride": 8, "stanceRatio": 0.6, "footLift": 3.6, "heelStrike": 0, "toeOff": 24, "kneeFlex": 2.2 },
+  "body": { "bob": 0.3, "lean": 14, "leanIdle": 10, "weight": 0.7, "inertia": 0.7, "headStabilize": 1, "lookAround": 1.5 },
+  "arm": { "swing": 2, "upperForward": -10, "elbow": 15 },
+  "weapon": { "hold": 15, "sway": 1.5, "mass": 0.6 },
+  "shield": { "forward": 2, "up": 1, "inward": 2, "sway": 0.4, "mass": 0.6 },
+  "cloth": { "capeTrail": 4, "capeSway": 1.6, "capeWave": 1.6 }
+}
