@@ -1,0 +1,2 @@
+declare module 'virtual:data' { const d: { atlas: Record<'A' | 'B' | 'C', AtlasJson>; sheets: Record<'A' | 'B' | 'C', string>; parts: Record<string, string>; original: string; report: any; work: any }; export default d; }
+interface AtlasJson { cell: [number, number]; anchor: [number, number]; frames: Record<string, number[][]>; ms: Record<string, number[]>; walkAdv?: number[]; skel?: Record<string, any[]> }

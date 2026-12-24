@@ -1,0 +1,1 @@
+{ "name": "guild-forge-poc-premium-animation", "private": true, "type": "module", "scripts": { "bake": "node tools/bake.mjs", "build": "node build.mjs", "check": "tsc -p tsconfig.json", "shots": "node tools/shots.mjs", "test": "node tests/check.mjs" } }

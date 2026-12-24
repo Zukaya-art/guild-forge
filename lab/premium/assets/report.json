@@ -1,0 +1,101 @@
+{
+ "B": {
+  "frames": 91,
+  "unique": 88,
+  "png": 101498,
+  "sheet": [
+   1024,
+   784
+  ],
+  "vramIndexed": 802816,
+  "vramRGBA": 3211264,
+  "ms": 2308,
+  "redrawn": 0,
+  "parts": {}
+ },
+ "C": {
+  "frames": 91,
+  "unique": 88,
+  "png": 109920,
+  "sheet": [
+   1024,
+   758
+  ],
+  "vramIndexed": 776192,
+  "vramRGBA": 3104768,
+  "ms": 2445,
+  "redrawn": 91,
+  "parts": {
+   "sword": 91,
+   "ftR": 15,
+   "faR": 37,
+   "haR": 37,
+   "paR": 5,
+   "chest": 6,
+   "thL": 6
+  }
+ },
+ "A": {
+  "frames": 98,
+  "unique": 91,
+  "png": 98154,
+  "sheet": [
+   1024,
+   744
+  ],
+  "vramIndexed": 761856,
+  "vramRGBA": 3047424,
+  "ms": 126
+ },
+ "colors": 64,
+ "fix": [
+  [
+   "idle",
+   17,
+   5,
+   0
+  ],
+  [
+   "walk",
+   12,
+   8,
+   0
+  ],
+  [
+   "guard",
+   8,
+   2,
+   0
+  ],
+  [
+   "attack",
+   13,
+   11,
+   9
+  ],
+  [
+   "heavy",
+   18,
+   14,
+   13
+  ],
+  [
+   "hit",
+   9,
+   8,
+   6
+  ],
+  [
+   "ready",
+   7,
+   6,
+   0
+  ],
+  [
+   "block",
+   7,
+   7,
+   0
+  ]
+ ]
+}

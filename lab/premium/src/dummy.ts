@@ -1,0 +1,5 @@
+// 攻撃の的 (わら人形)。キャラクターと同じ描画器で描く
+import { ball, buf, draw, finish, hex, INK, RAMP, tone, tube, type Bone } from '../core';
+export function dummy(): Uint32Array { const b = buf(), I = [1, 0, 0, 0, 1, 0, 0, 0, 1], o: Bone = { o: [0, 0, 0], m: I }, st = (u: number, v: number, l: number) => (Math.abs(((u * 17 + Math.sin(v * 9) * 0.4 + 9) % 1) - 0.5) > 0.38 ? hex('a16f56') : tone(RAMP.gold, 0.25 + l * 0.7)), wood = (_u: number, _v: number, l: number) => tone(RAMP.leather, 0.15 + l * 0.8);
+  draw(b, tube(40, o, [{ u: 30, f: 2.6, l: 2.6 }, { u: 0, f: 3, l: 3 }], wood)); draw(b, tube(41, o, [{ u: 62, f: 6, l: 8 }, { u: 50, f: 8.5, l: 11 }, { u: 40, f: 7, l: 9 }, { u: 28, f: 9, l: 12 }], (u, v, l) => (Math.abs(v - 0.63) < 0.05 ? hex('48322f') : st(u, v, l)), { n: 20 }));
+  draw(b, tube(42, { o: [0, 0, 57], m: [1, 0, 0, 0, 0, 1, 0, -1, 0] }, [{ u: 22, f: 2.4, l: 2.4 }, { u: -22, f: 2.4, l: 2.4 }], wood)); draw(b, ball(43, o, [0, 0, 73], [8, 8, 9], (u, v, l) => (v > 0.8 ? hex('48322f') : st(u, v, l)))); return finish(b).map((c) => (c === INK ? hex('2c1f21') : c)); }
