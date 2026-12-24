@@ -1,0 +1,1 @@
+{ "name": "guild-forge-poc-external-animation", "private": true, "type": "module", "scripts": { "build": "node build.mjs", "check": "tsc -p tsconfig.json", "test": "node tests/check.mjs", "perf": "node tools/perf.mjs" } }

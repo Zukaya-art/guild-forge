@@ -1,0 +1,125 @@
+{
+ "package": "sniper_girl_FR_v3",
+ "zip_sha256": "a5b74141f5bab348e6b9a0c10a4d82bc621a936e963d17b3e98ce376d7a7c5d5",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 4495,
+   "sha256": "cb596ef30a1f745b4d1adf260a4e8d447659f1e3b6c278a5423c866d11493ff2",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "preview/FR_run_armed_A_600ms.gif",
+   "bytes": 802429,
+   "sha256": "d0bd95d12f73444281296caafe79fad22e050492795c599af7fe644b0a5940fd",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_run_armed_B_700ms.gif",
+   "bytes": 802690,
+   "sha256": "9c68d4f5fc685541deb543ea9d829ddb6d7e7bb340702e06c3ecbaad834efe91",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_run_armed_C_800ms.gif",
+   "bytes": 802914,
+   "sha256": "3e39062eab4143433f075bf1f4a3cf455b5a8d36cc89637fa155545d478ed75a",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_run_unarmed_A_600ms.gif",
+   "bytes": 734018,
+   "sha256": "eb6a65f1b58fd704045adcba3a42d3e5cb527c3bb093ac3bc5cce94e3caf040e",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_run_unarmed_B_700ms.gif",
+   "bytes": 734013,
+   "sha256": "dc529feb6ede61f4b81e9c449617c76acca94e91916d6c2f4fa34d85dc5b5713",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_run_unarmed_C_800ms.gif",
+   "bytes": 734055,
+   "sha256": "2eb0a10ee2f6c1a6d02e4b19ab2835986e6cf127c3dcc451517065c93cd9a972",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_walk_armed_960ms.gif",
+   "bytes": 945111,
+   "sha256": "5bc426dc32c7603545bdbe90c84121ba4d7b89135c674d932b41234381d48c89",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "preview/FR_walk_unarmed_960ms.gif",
+   "bytes": 897936,
+   "sha256": "11a4a1666cf7070a0f14ccd7a129086551343d7d23ba76cac466f22b9ed9c039",
+   "used": false,
+   "note": "確認専用の GIF。使用しない"
+  },
+  {
+   "path": "run_speed_presets.json",
+   "bytes": 2146,
+   "sha256": "b82f06ceb2c1cad069f0ef77f0dd3d3071f2f411c7bae639e6f252540e47bf60",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "sprites/FR_animations.json",
+   "bytes": 5313,
+   "sha256": "00a3919c201e7195d2db66e90f0473098586e039964dfb993dc20dcd022637fc",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "sprites/FR_run_armed.png",
+   "bytes": 581593,
+   "sha256": "bfd61709eb1c41e72ddb4eda20e5bff5f89e7f5a9284f5940fc6c9b46275cbe5",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "sprites/FR_run_unarmed.png",
+   "bytes": 515250,
+   "sha256": "42cc5e01b324d8648f52c7b936c7e3f3010debef98b86ec22ae08cd0daf6292c",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "sprites/FR_walk_armed.png",
+   "bytes": 752322,
+   "sha256": "298dd0d306b4f149f821262c4528d69d88024174f8929a35aee920dbaace268c",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "sprites/FR_walk_unarmed.png",
+   "bytes": 682280,
+   "sha256": "a9cf6f279b36424e27e5796c95184517ddda5c3c6474945d5a938b36477e0ee9",
+   "used": true,
+   "note": ""
+  },
+  {
+   "path": "standing/standing_8dir_original.png",
+   "bytes": 1661837,
+   "sha256": "00969b9c082866e7b9e996af5a51a94e4fb8f9c32d274347ebafa205a074ee6e",
+   "used": false,
+   "note": "立ち絵。今回は使用しない"
+  },
+  {
+   "path": "standing/standing_layout.json",
+   "bytes": 3753,
+   "sha256": "2163b30153c24f9a7050f2478fae5361df17ba0ca56c083b76c145e9409886b8",
+   "used": false,
+   "note": "立ち絵。今回は使用しない"
+  }
+ ]
+}

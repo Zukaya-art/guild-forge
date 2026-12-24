@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HD-2D 外部アニメーション検証 Vol.4.3</title>
+<meta name="claude:search" content="外部で制作した狙撃手のドット絵アニメーションを HD-2D の立体マップで走らせて、画面での見え方を確かめる技術検証。武器の有無、歩行と走行、走行速度 A/B/C、移動速度、カメラ角度、表示サイズ、昼・夕方・夜、影と演出を切り替えられる。Vol.4.2 の騎士と並べた比較と、端末での速度の計測ができる。">
+<style>
+  :root { color-scheme:dark; --gold2:#ffd76e; --text:#f2e8d2; --panel:#1b130dee; --line:#6a5030; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#0d0a08; color:var(--text); font:14px/1.45 'Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif; user-select:none; -webkit-user-select:none; }
+  body > canvas { position:fixed; inset:0; width:100vw; height:100%; touch-action:none; image-rendering:pixelated; }
+  #view2d { display:none; } #overlay { z-index:2; pointer-events:none; }
+  #top { position:fixed; z-index:5; top:0; left:0; right:0; padding:8px 8px 18px; background:linear-gradient(#0d0a08d0,transparent); pointer-events:none; display:flex; gap:8px; align-items:flex-start; } #top .zoom { pointer-events:auto; white-space:nowrap; }
+  #title { flex:1; min-width:0; text-shadow:0 1px 2px #000; } h1 { margin:0; font-size:14px; color:var(--gold2); } #stats { font-size:11px; color:#d8f0c8; }
+  button { font:inherit; color:var(--text); min-height:40px; padding:0 11px; border:1px solid var(--line); border-radius:9px; background:#3a2a1c; cursor:pointer; touch-action:manipulation; }
+  button.on { background:#f0b94a; color:#241304; border-color:#ffe08a; font-weight:700; } :focus-visible { outline:2px solid #8fd0ff; outline-offset:2px; }
+  .zoom button { width:44px; height:44px; padding:0; font-size:20px; margin-left:4px; }
+  #panel { position:fixed; z-index:6; left:0; right:0; bottom:0; max-width:760px; margin:0 auto; background:var(--panel); border-top:1px solid var(--line); } @media (min-width:760px) { #panel { border:1px solid var(--line); border-bottom:0; border-radius:12px 12px 0 0; } }
+  .tabs { display:flex; } .tabs button { flex:1; border:0; border-radius:0; background:transparent; min-height:44px; border-bottom:3px solid transparent; } .tabs button.on { color:var(--gold2); border-bottom-color:var(--gold2); background:#ffffff10; }
+  .page { display:none; padding:8px 10px 12px; max-height:47vh; overflow-y:auto; overscroll-behavior:contain; } .page.on { display:block; } #panel.closed .page { display:none; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:7px; } .row:last-child { margin-bottom:0; } .row > .seg { display:flex; flex:1 1 100%; } .seg button { flex:1; border-radius:0; margin-left:-1px; padding:0 4px; } .seg button:first-child { border-radius:9px 0 0 9px; margin-left:0; } .seg button:last-child { border-radius:0 9px 9px 0; }
+  #speed { flex:1; min-width:0; height:40px; accent-color:#f0b94a; } .note { font-size:12px; color:#cdbb98; } h2 { font-size:13px; margin:10px 0 4px; color:var(--gold2); }
+  .scroll { overflow-x:auto; } table { border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; } th,td { padding:4px 8px; border-bottom:1px solid #ffffff1c; text-align:right; } th:first-child,td:first-child { text-align:left; } th { color:#cdbb98; font-weight:400; }
+  #toast { position:fixed; z-index:30; left:50%; top:22%; transform:translateX(-50%); background:#1b130df2; border:1px solid var(--gold2); padding:9px 14px; border-radius:9px; color:var(--gold2); opacity:0; transition:opacity .2s; pointer-events:none; width:max-content; max-width:92vw; text-align:center; } #toast.on { opacity:1; }
+  #loading { position:fixed; inset:0; z-index:40; display:grid; place-items:center; background:#0d0a08; color:var(--gold2); } body.ready #loading { display:none; }
+  .sl { display:grid; grid-template-columns:6.4em minmax(0,1fr) 3.6em auto; gap:6px; align-items:center; font-size:13px; margin-bottom:5px; } .sl input { width:100%; height:42px; accent-color:#f0b94a; } .sl output { text-align:right; font-variant-numeric:tabular-nums; } .seg.off { opacity:.45; } #info { font-size:12px; color:#cdbb98; } #info b { color:var(--gold2); font-weight:700; } #mres { font-size:12px; color:var(--gold2); min-height:1.4em; user-select:text; -webkit-user-select:text; }
+  @media (max-height:500px) { .page { max-height:38vh; } }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas><canvas id="view2d"></canvas><canvas id="overlay"></canvas><div id="loading">読み込み中…</div>
+<div id="top"><div id="title"><h1>外部アニメーション検証 Vol.4.3</h1><div id="stats"></div></div><div class="zoom"><button id="bOut" aria-label="縮小">－</button><button id="bIn" aria-label="拡大">＋</button></div></div>
+<div id="panel"><div class="tabs"><button id="tabMove">動き</button><button id="tabView">画面</button><button id="tabAdj">調整</button><button id="tabPerf">計測</button><button id="bFold" aria-label="パネルの開閉">▾</button></div>
+  <div class="page" id="pgMove"><div class="row"><div class="seg" id="gWeapon"></div></div><div class="row"><div class="seg" id="gMotion"></div></div><div class="row"><div class="seg" id="gPreset"></div></div>
+    <div class="row"><button id="tPrev">◀ コマ</button><button id="tPause"></button><button id="tNext">コマ ▶</button><button id="tPlace"></button></div><div id="info"></div></div>
+  <div class="page" id="pgView"><div class="row"><div class="seg" id="gTime"></div></div><div class="row"><div class="seg" id="gLane"></div></div><div class="row"><div class="seg" id="gMode"></div></div><div class="row"><div class="seg" id="gZoom"></div></div>
+    <div class="row"><button id="tShadow"></button><button id="tFx"></button><button id="tRaw"></button><button id="tKnight"></button></div></div>
+  <div class="page" id="pgAdj"><div class="sl"><span id="lPitch">見下ろし角</span><input id="rPitch" type="range" min="8" max="50" step="1" aria-labelledby="lPitch"><output id="oPitch"></output><span></span></div><div class="row"><button id="bDrawn">作画の想定 14°</button><button id="bOld">既存マップ 35°</button></div>
+    <div class="sl"><span id="lTrim">移動速度</span><input id="rTrim" type="range" min="50" max="150" step="1" aria-labelledby="lTrim"><output id="oTrim"></output><span></span></div><div class="row"><button id="bBest">足滑りが最小の速度</button><button id="bTrim0">100% に戻す</button></div>
+    <div class="sl"><span id="lSize">表示サイズ</span><input id="rSize" type="range" min="50" max="150" step="5" aria-labelledby="lSize"><output id="oSize"></output><span></span></div><div class="note" id="slip"></div></div>
+  <div class="page" id="pgPerf"><div class="row"><button id="bMeasure">10 秒計測する</button><button id="bCopy">結果をコピー</button></div><div id="mres" role="status"></div><div class="scroll"><table id="tbPerf"></table></div><div class="note">この端末・この画面での値です。画像のメモリは画素数からの計算値です。</div></div>
+</div>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

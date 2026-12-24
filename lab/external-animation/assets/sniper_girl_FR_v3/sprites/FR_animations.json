@@ -1,0 +1,345 @@
+{
+ "character": "sniper_girl",
+ "version": "FR v3",
+ "phase": "前右方向 暫定完成版 (2026-12-24 承認)。残り7方向は HD-2D 実機評価が終わるまで制作保留",
+ "frame_size": [
+  320,
+  360
+ ],
+ "pivot_px": [
+  142,
+  344
+ ],
+ "pivot_note": "足元の基準座標(各フレーム左上原点)。両足の軌道の中間・接地面。v1/v2と同じ値",
+ "alpha": "0/255 の2値",
+ "scale": "原画と等倍",
+ "direction_ids": {
+  "FR": "前右"
+ },
+ "animations": [
+  {
+   "id": "FR_walk_unarmed",
+   "file": "FR_walk_unarmed.png",
+   "direction": "FR",
+   "motion": "walk",
+   "weapon": false,
+   "frames": 12,
+   "layout": "横1列・左から再生順・余白なし",
+   "frame_duration_ms": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+   ],
+   "cycle_ms": 960,
+   "loop": true,
+   "move_px_per_cycle": [
+    61.6,
+    13.4
+   ],
+   "move_px_per_frame": [
+    5.14,
+    1.11
+   ],
+   "frame_phase": [
+    "手前 かかと接地",
+    "荷重・沈み込み",
+    "片脚支持",
+    "奥足の通過",
+    "最高点",
+    "かかと離れ",
+    "奥 かかと接地",
+    "荷重・沈み込み",
+    "片脚支持",
+    "手前足の通過",
+    "最高点",
+    "かかと離れ"
+   ],
+   "ground_contact": [
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ]
+   ]
+  },
+  {
+   "id": "FR_run_unarmed",
+   "file": "FR_run_unarmed.png",
+   "direction": "FR",
+   "motion": "run",
+   "weapon": false,
+   "frames": 10,
+   "layout": "横1列・左から再生順・余白なし",
+   "frame_duration_ms": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+   ],
+   "cycle_ms": 600,
+   "loop": true,
+   "move_px_per_cycle": [
+    119.2,
+    25.9
+   ],
+   "move_px_per_frame": [
+    11.92,
+    2.59
+   ],
+   "frame_phase": [
+    "手前 着地",
+    "沈み込み",
+    "蹴り出し開始",
+    "蹴り出し",
+    "空中",
+    "奥 着地",
+    "沈み込み",
+    "蹴り出し開始",
+    "蹴り出し",
+    "空中"
+   ],
+   "ground_contact": [
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    []
+   ],
+   "speed_presets": "run_speed_presets.json",
+   "timing_note": "frame_duration_ms / cycle_ms は基準値(プリセットA)。実際の再生は run_speed_presets.json の default (B:700ms) に従う"
+  },
+  {
+   "id": "FR_walk_armed",
+   "file": "FR_walk_armed.png",
+   "direction": "FR",
+   "motion": "walk",
+   "weapon": true,
+   "frames": 12,
+   "layout": "横1列・左から再生順・余白なし",
+   "frame_duration_ms": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+   ],
+   "cycle_ms": 960,
+   "loop": true,
+   "move_px_per_cycle": [
+    61.6,
+    13.4
+   ],
+   "move_px_per_frame": [
+    5.14,
+    1.11
+   ],
+   "frame_phase": [
+    "手前 かかと接地",
+    "荷重・沈み込み",
+    "片脚支持",
+    "奥足の通過",
+    "最高点",
+    "かかと離れ",
+    "奥 かかと接地",
+    "荷重・沈み込み",
+    "片脚支持",
+    "手前足の通過",
+    "最高点",
+    "かかと離れ"
+   ],
+   "ground_contact": [
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "right_near",
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ]
+   ]
+  },
+  {
+   "id": "FR_run_armed",
+   "file": "FR_run_armed.png",
+   "direction": "FR",
+   "motion": "run",
+   "weapon": true,
+   "frames": 10,
+   "layout": "横1列・左から再生順・余白なし",
+   "frame_duration_ms": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+   ],
+   "cycle_ms": 600,
+   "loop": true,
+   "move_px_per_cycle": [
+    119.2,
+    25.9
+   ],
+   "move_px_per_frame": [
+    11.92,
+    2.59
+   ],
+   "frame_phase": [
+    "手前 着地",
+    "沈み込み",
+    "蹴り出し開始",
+    "蹴り出し",
+    "空中",
+    "奥 着地",
+    "沈み込み",
+    "蹴り出し開始",
+    "蹴り出し",
+    "空中"
+   ],
+   "ground_contact": [
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [
+     "right_near"
+    ],
+    [],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    [
+     "left_far"
+    ],
+    []
+   ],
+   "speed_presets": "run_speed_presets.json",
+   "timing_note": "frame_duration_ms / cycle_ms は基準値(プリセットA)。実際の再生は run_speed_presets.json の default (B:700ms) に従う"
+  }
+ ]
+}

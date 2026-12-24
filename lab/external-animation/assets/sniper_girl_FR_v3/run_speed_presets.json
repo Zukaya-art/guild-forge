@@ -1,0 +1,86 @@
+{
+ "applies_to": [
+  "FR_run_unarmed",
+  "FR_run_armed"
+ ],
+ "default": "B",
+ "status": "A/B/C を実機で比較中。初期設定は B (700ms)",
+ "frames": 10,
+ "rule": "1周期で進む距離は固定。速度 = 距離 / 周期。周期だけを変え、速度を連動させると足が滑らない",
+ "distance_per_cycle": {
+  "screen_px": {
+   "x": 119.2,
+   "y": 25.9
+  },
+  "ground_px": 161.1
+ },
+ "notes": {
+  "screen_velocity_px_per_s": "原画等倍の画面上の速度(右+x, 下+y)。2D平面で動かす場合",
+  "ground_speed_px_per_s": "地面に沿った速度(原画px)。3D空間では これを pixels_per_unit で割った値が units/秒",
+  "ground_speed_example_m_per_s": "参考換算: 身長155cm=約300px(1m=193.5px)と置いた場合。ゲーム内の縮尺に合わせて再計算する",
+  "camera_assumption": "作画上の想定: 進行方向は画面奥行きに対し約47.7度、見下ろし角 約13.8度"
+ },
+ "presets": [
+  {
+   "id": "A",
+   "cycle_ms": 600,
+   "frame_duration_ms": 60,
+   "fps": 16.67,
+   "playback_rate": 1.0,
+   "steps_per_minute": 200,
+   "screen_velocity_px_per_s": {
+    "x": 198.6,
+    "y": 43.1,
+    "speed": 203.2
+   },
+   "ground_speed_px_per_s": 268.5,
+   "ground_speed_example_m_per_s": 1.39
+  },
+  {
+   "id": "B",
+   "cycle_ms": 700,
+   "frame_duration_ms": 70,
+   "fps": 14.29,
+   "playback_rate": 0.8571,
+   "steps_per_minute": 171,
+   "screen_velocity_px_per_s": {
+    "x": 170.2,
+    "y": 36.9,
+    "speed": 174.2
+   },
+   "ground_speed_px_per_s": 230.2,
+   "ground_speed_example_m_per_s": 1.19
+  },
+  {
+   "id": "C",
+   "cycle_ms": 800,
+   "frame_duration_ms": 80,
+   "fps": 12.5,
+   "playback_rate": 0.75,
+   "steps_per_minute": 150,
+   "screen_velocity_px_per_s": {
+    "x": 149.0,
+    "y": 32.3,
+    "speed": 152.4
+   },
+   "ground_speed_px_per_s": 201.4,
+   "ground_speed_example_m_per_s": 1.04
+  }
+ ],
+ "walk_reference": {
+  "cycle_ms": 960,
+  "distance_per_cycle": {
+   "screen_px": {
+    "x": 61.6,
+    "y": 13.4
+   },
+   "ground_px": 83.3
+  },
+  "screen_velocity_px_per_s": {
+   "x": 64.2,
+   "y": 13.9,
+   "speed": 65.7
+  },
+  "ground_speed_px_per_s": 86.8
+ }
+}
