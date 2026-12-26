@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ぷはーっ！ 動作確認</title>
+<meta name="claude:search" content="ピンク猫がビールを飲み干して「ぷはーっ」と息を吐くアニメーションスタンプの確認ページ。再生、コマ送り、速度変更、シーク、背景切り替え、原画との比較ができる。黄色い画面に大きなステージと操作パネルが並ぶ、アニメーションプレビューツール。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#fdd20f;--ink:#120f0c;--pink:#fcbec9;--wood:#d49a60;--paper:#fff}
+:root[data-theme=dark]{color-scheme:dark;--y:#2a2108;--ink:#fff6d8;--pink:#7a3d4a;--paper:#17130a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--y:#2a2108;--ink:#fff6d8;--pink:#7a3d4a;--paper:#17130a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+main,footer>div{max-width:1240px;margin:auto;padding:20px 16px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:22px;font-weight:800;margin:0 0 10px;line-height:1.2}
+.work{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.work{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage{position:relative;border:5px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff}
+.views{display:grid;grid-template-columns:minmax(0,1fr)}
+.views.side{grid-template-columns:repeat(2,minmax(0,1fr))}
+canvas{display:block;width:100%;height:auto}
+#orig{display:none}.side #orig{display:block}
+.bg-white{background:#fff}.bg-black{background:#000}
+.bg-check{background:repeating-conic-gradient(#c9c9c9 0 25%,#fff 0 50%) 0 0/24px 24px}
+.seek{margin-top:14px}
+.marks{display:flex;font-size:13px;line-height:1.2;gap:2px}
+.marks button{min-height:44px;border-radius:8px;padding:2px 1px;font-size:13px;border-width:2px;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);background:none}
+button{font:inherit;font-weight:800;min-height:44px;padding:6px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+button:focus-visible,input:focus-visible{outline:4px solid #ff4f7a;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.play>*{flex:1 1 auto;padding-inline:8px;white-space:nowrap}.row.play #play{flex:2}
+.panel{display:grid;gap:18px;align-content:start}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:800;margin-bottom:6px}
+output{font-weight:800;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+dl div{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink)}dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+footer{background:var(--pink)}footer>div{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+footer img{display:block;width:320px;max-width:100%}
+p{margin:0 0 10px;max-width:60ch}
+</style></head><body>
+<main><h1>ぷはーっ！ 動作確認</h1>
+<div class="work"><section>
+<div class="stage bg-check" id="stage"><div class="views" id="views"><canvas id="cv" width="1104" height="932" role="img" aria-label="ビールを飲み干す猫のアニメーション"></canvas><canvas id="orig" width="1104" height="932" role="img" aria-label="原画"></canvas></div></div>
+<div class="seek"><div class="marks" id="marks"></div><input id="seek" type="range" min="0" max="96" step="1" value="0" aria-label="シークバー"></div>
+</section><section class="panel">
+<div class="row play"><button id="prev" aria-label="1フレーム戻す">−1</button><button id="play">停止</button><button id="next" aria-label="1フレーム進める">＋1</button><button id="loop" aria-pressed="true">ループ</button></div>
+<div><label for="speed">再生速度 <output id="spv">100%</output></label><input id="speed" type="range" min="25" max="300" step="5" value="100"></div>
+<fieldset><legend>背景</legend><div class="row" id="bg"><button data-v="white">白</button><button data-v="black">黒</button><button data-v="check">市松模様</button></div></fieldset>
+<fieldset><legend>原画との比較</legend><div class="row" id="cmp"><button data-v="off">なし</button><button data-v="side">左右に並べる</button><button data-v="over">重ねる</button><button data-v="diff">差分</button></div>
+<div id="opw" hidden><label for="op">原画の濃さ <output id="opv">50%</output></label><input id="op" type="range" min="0" max="100" value="50"></div></fieldset>
+<button id="bones" aria-pressed="false">関節を表示</button>
+<dl id="info"></dl>
+</section></div></main>
+<footer><div><section><h2>LINE用APNGの実寸表示</h2><p>320×270px、20フレーム、4秒、ループ1回。</p><div class="stage" style="width:max-content;max-width:100%"><img id="apng" width="320" height="270" alt="LINE用アニメーションPNG"></div><p></p><button id="replay">もう一度再生</button></section>
+<section><h2>キー操作</h2><p>スペース：再生・停止<br>← →：1フレーム戻す・進める<br>Home / End：先頭・最終ポーズ</p><h2>内部仕様</h2><p>24fps・96コマ・4.0秒。各コマはパーツを時刻から直接配置して描いており、画像の切り替え再生ではありません。フレーム96は最終ポーズの終端です。</p></section></div></footer>
+<script>/*RIG*/</script>
+<script>const META=/*META*/,SRC=/*SRC*/,ORIG=/*ORIG*/,APNG=/*APNG*/;</script>
+<script>{
+const $=i=>document.getElementById(i),{Rig,STAGE,FRAMES,FPS,DURATION,K}=PuhaaRig,cv=$('cv'),x=cv.getContext('2d'),ox=$('orig').getContext('2d'),S=cv.width/STAGE.w;
+let rig,oi=new Image(),t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,loop=true,sp=1,cmp='off',bones=false,last=0,hold=0;
+const steps=[['飲む前',0],['上げる',K.lift],['飲む',K.contact],['下げる',K.drinkEnd],['ぷはーっ',K.pop],['決め',K.settle]];
+$('marks').innerHTML=steps.map(([n,a],i)=>`<button data-t="${a}" style="flex:${(steps[i+1]?.[1]??DURATION)-a} 1 auto">${n}</button>`).join('');
+const frame=()=>Math.min(FRAMES,Math.floor(t*FPS+1e-6));
+function drawOrig(c,a=1,op='source-over'){c.save();c.globalAlpha=a;c.globalCompositeOperation=op;c.drawImage(oi,STAGE.ox*S,STAGE.oy*S,oi.width*S,oi.height*S);c.restore()}
+function draw(){if(!rig)return;const f=frame();x.clearRect(0,0,cv.width,cv.height);
+ if(cmp==='diff'){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}
+ const s=rig.draw(x,f/FPS,S,{bones});
+ if(cmp==='over')drawOrig(x,$('op').value/100);
+ if(cmp==='diff'){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);drawOrig(c);x.globalCompositeOperation='difference';x.drawImage(o,0,0);x.globalCompositeOperation='source-over'}
+ $('seek').value=f;$('play').textContent=on?'停止':'再生';
+ $('info').innerHTML=[['フレーム',f+' / '+FRAMES],['時刻',(f/FPS).toFixed(2)+'秒'],['工程','STEP '+s.step],['ビール残量',Math.round(s.beer/0.9*100)+'%'],['ジョッキ傾き','+'+Math.round(s.tilt)+'°'],['文字サイズ',Math.round(s.text*100)+'%']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+function tick(n){const d=Math.min(.1,(n-last)/1000);last=n;if(on&&rig){t+=d*sp;if(t>=DURATION){if(loop)t=0;else{t=DURATION;on=false}}draw()}requestAnimationFrame(tick)}
+const go=f=>{on=false;t=Math.max(0,Math.min(FRAMES,f))/FPS;draw()},toggle=()=>{if(!on&&t>=DURATION)t=0;on=!on;draw()};
+$('play').onclick=toggle;$('prev').onclick=()=>go(frame()-1);$('next').onclick=()=>go(frame()+1);
+$('loop').onclick=e=>{loop=!loop;e.target.setAttribute('aria-pressed',loop)};
+$('bones').onclick=e=>{bones=!bones;e.target.setAttribute('aria-pressed',bones);draw()};
+$('seek').oninput=e=>go(+e.target.value);$('marks').onclick=e=>{const v=e.target.dataset.t;if(v!=null)go(Math.ceil(v*FPS))};
+$('speed').oninput=e=>{sp=e.target.value/100;$('spv').textContent=e.target.value+'%'};
+$('op').oninput=e=>{$('opv').textContent=e.target.value+'%';draw()};
+const pick=(id,fn)=>{const set=v=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);fn(v)};$(id).onclick=e=>{if(e.target.dataset.v)set(e.target.dataset.v)};return set};
+pick('bg',v=>$('stage').className='stage bg-'+v)('check');
+pick('cmp',v=>{cmp=v;$('views').classList.toggle('side',v==='side');$('opw').hidden=v!=='over';if(v!=='off'&&v!=='side'&&t<K.settle)go(FRAMES);draw()})('off');
+addEventListener('keydown',e=>{if(e.target.matches('input')&&/Arrow|Home|End/.test(e.key))return;if(e.key===' '&&!e.target.matches('button')){e.preventDefault();toggle()}else if(e.key==='ArrowLeft')go(frame()-1);else if(e.key==='ArrowRight')go(frame()+1);else if(e.key==='Home')go(0);else if(e.key==='End')go(FRAMES)});
+let u;const bytes=Uint8Array.from(atob(APNG),c=>c.charCodeAt(0)),replay=()=>{if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));$('apng').src=u};$('replay').onclick=replay;
+Promise.all([Rig.load(META,k=>SRC[k]),new Promise(r=>{oi.onload=r;oi.src=ORIG})]).then(([r])=>{rig=r;drawOrig(ox);draw();replay();requestAnimationFrame(n=>{last=n;tick(n)})});
+}</script></body></html>
